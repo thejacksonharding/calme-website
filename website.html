@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>calme. — asmr &amp; wellness | Calgary Sensory Wellness Studio</title>
+
+  <!-- Google Fonts: Abril Fatface, Cormorant Garamond, Playfair Display, and DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =====================================================================
+       CSS DESIGN TOKENS & DYNAMIC PALETTE SWITCHER
+       Defaults to Option F: Quiet Luxury (charcoal, warm greige, muted stone, cream)
+       ===================================================================== */
+    :root {
+      --bg-primary: #f4efe8;       /* Warm cream / soft background */
+      --bg-surface: #ebe3d8;       /* Warm greige / secondary surface */
+      --bg-card: #faf7f2;          /* Subtle elevated card surface */
+      --bg-accent-dark: #232220;   /* Charcoal / deep anchor */
+      --bg-accent-soft: #cfc6b8;   /* Muted stone */
+      --text-primary: #232220;     /* High-contrast charcoal ink */
+      --text-secondary: #5c5750;   /* Muted editorial body ink */
+      --text-muted: #7c756b;       /* Subtle captions/labels */
+      --text-inverse: #f4efe8;     /* Light ink on dark surfaces */
+      --border-subtle: rgba(35, 34, 32, 0.13);
+      --wave-stroke: rgba(35, 34, 32, 0.24);
+      --wave-stroke-light: rgba(244, 239, 232, 0.22);
+      --glow-warm: rgba(185, 168, 145, 0.28);
+    }
+
+    /* Palette 1: Midnight Calme */
+    [data-palette="midnight"] {
+      --bg-primary: #f2f4f7;       /* Warm ivory-mist */
+      --bg-surface: #dde3ec;       /* Dusty blue-grey */
+      --bg-card: #fafbfd;
+      --bg-accent-dark: #162232;   /* Deep muted navy */
+      --bg-accent-soft: #9aa7b8;   /* Soft silver-grey */
+      --text-primary: #162232;
+      --text-secondary: #45556b;
+      --text-muted: #687990;
+      --text-inverse: #f2f4f7;
+      --border-subtle: rgba(22, 34, 50, 0.14);
+      --wave-stroke: rgba(22, 34, 50, 0.24);
+      --wave-stroke-light: rgba(242, 244, 247, 0.24);
+      --glow-warm: rgba(154, 167, 184, 0.32);
+    }
+
+    /* Palette 2: Earth & Stillness */
+    [data-palette="earth"] {
+      --bg-primary: #f5f1e8;       /* Cream */
+      --bg-surface: #dce2d7;       /* Sage green */
+      --bg-card: #fbf9f4;
+      --bg-accent-dark: #2c3527;   /* Deep muted olive */
+      --bg-accent-soft: #c5beb0;   /* Warm stone */
+      --text-primary: #2c3527;
+      --text-secondary: #4e5948;
+      --text-muted: #6f7969;
+      --text-inverse: #f5f1e8;
+      --border-subtle: rgba(44, 53, 39, 0.14);
+      --wave-stroke: rgba(44, 53, 39, 0.24);
+      --wave-stroke-light: rgba(245, 241, 232, 0.24);
+      --glow-warm: rgba(197, 190, 176, 0.32);
+    }
+
+    /* Palette 3: Soft Touch */
+    [data-palette="soft-touch"] {
+      --bg-primary: #f6f1ea;       /* Warm ivory */
+      --bg-surface: #e3d7c8;       /* Soft taupe */
+      --bg-card: #fbf8f4;
+      --bg-accent-dark: #3b281d;   /* Deep warm brown */
+      --bg-accent-soft: #b98b63;   /* Muted caramel */
+      --text-primary: #3b281d;
+      --text-secondary: #62493a;
+      --text-muted: #836958;
+      --text-inverse: #f6f1ea;
+      --border-subtle: rgba(59, 40, 29, 0.14);
+      --wave-stroke: rgba(59, 40, 29, 0.24);
+      --wave-stroke-light: rgba(246, 241, 234, 0.24);
+      --glow-warm: rgba(185, 139, 99, 0.25);
+    }
+
+    /* Palette 4: Quiet Bloom */
+    [data-palette="quiet-bloom"] {
+      --bg-primary: #f7f2ee;       /* Warm cream */
+      --bg-surface: #e8d8d6;       /* Soft blush */
+      --bg-card: #fcf9f7;
+      --bg-accent-dark: #36222c;   /* Deep muted plum */
+      --bg-accent-soft: #b4939a;   /* Dusty mauve */
+      --text-primary: #36222c;
+      --text-secondary: #5c434f;
+      --text-muted: #7f6471;
+      --text-inverse: #f7f2ee;
+      --border-subtle: rgba(54, 34, 44, 0.14);
+      --wave-stroke: rgba(54, 34, 44, 0.24);
+      --wave-stroke-light: rgba(247, 242, 238, 0.24);
+      --glow-warm: rgba(180, 147, 154, 0.28);
+    }
+
+    /* Palette 5: Coastal Stillness */
+    [data-palette="coastal"] {
+      --bg-primary: #f2f5f3;       /* Soft ivory */
+      --bg-surface: #dce6e1;       /* Pale grey-green */
+      --bg-card: #fafcfb;
+      --bg-accent-dark: #1b3636;   /* Deep blue-green */
+      --bg-accent-soft: #8fb0a8;   /* Muted sea glass */
+      --text-primary: #1b3636;
+      --text-secondary: #3f5b5a;
+      --text-muted: #617d7c;
+      --text-inverse: #f2f5f3;
+      --border-subtle: rgba(27, 54, 54, 0.14);
+      --wave-stroke: rgba(27, 54, 54, 0.24);
+      --wave-stroke-light: rgba(242, 245, 243, 0.24);
+      --glow-warm: rgba(143, 176, 168, 0.3);
+    }
+
+    /* Palette 6: Quiet Luxury (Default) */
+    [data-palette="quiet-luxury"] {
+      --bg-primary: #f4efe8;
+      --bg-surface: #e6dfd4;
+      --bg-card: #faf7f2;
+      --bg-accent-dark: #232220;
+      --bg-accent-soft: #bfb5a5;
+      --text-primary: #232220;
+      --text-secondary: #5c5750;
+      --text-muted: #7c756b;
+      --text-inverse: #f4efe8;
+      --border-subtle: rgba(35, 34, 32, 0.13);
+      --wave-stroke: rgba(35, 34, 32, 0.24);
+      --wave-stroke-light: rgba(244, 239, 232, 0.22);
+      --glow-warm: rgba(191, 181, 165, 0.3);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      text-transform: lowercase;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.45s ease, color 0.45s ease;
+      overflow-x: hidden;
+      text-transform: lowercase;
+    }
+
+    h1, h2, h3, h4, h5, h6, p, span, div, button, a, label, input, textarea, select, li, article, section, header, footer, nav {
+      text-transform: lowercase;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      text-transform: lowercase;
+    }
+
+    .font-wordmark {
+      font-family: 'Abril Fatface', 'Playfair Display', Georgia, serif;
+      font-feature-settings: "kern" 1, "liga" 1;
+      text-transform: lowercase;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.45s ease, color 0.45s ease;
+      overflow-x: hidden;
+    }
+
+    .font-wordmark {
+      font-family: 'Abril Fatface', 'Playfair Display', Georgia, serif;
+      font-feature-settings: "kern" 1, "liga" 1;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    }
+
+    .font-sans-clean {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Subtle sensory CSS art panels (no external stock images) */
+    .sensory-canvas-waves {
+      background:
+        radial-gradient(circle at 78% 22%, var(--glow-warm), transparent 52%),
+        radial-gradient(circle at 22% 80%, rgba(255, 255, 255, 0.25), transparent 58%),
+        linear-gradient(145deg, var(--bg-surface) 0%, var(--bg-primary) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sensory-canvas-linen {
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 11px,
+          var(--border-subtle) 12px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 11px,
+          var(--border-subtle) 12px
+        ),
+        linear-gradient(160deg, var(--bg-card) 0%, var(--bg-surface) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sensory-canvas-dark {
+      background:
+        radial-gradient(circle at 80% 25%, rgba(255, 255, 255, 0.08), transparent 55%),
+        radial-gradient(circle at 15% 85%, rgba(255, 255, 255, 0.05), transparent 50%),
+        var(--bg-accent-dark);
+      color: var(--text-inverse);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes gentleDrift {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    .gentle-float {
+      animation: gentleDrift 7s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gentle-float {
+        animation: none;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--bg-accent-soft);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+
+<body data-palette="quiet-luxury" class="min-h-screen flex flex-col selection:bg-[var(--bg-surface)] selection:text-[var(--text-primary)]">
+
+  <!-- =====================================================================
+       TOP PALETTE EXPLORER BAR (Allows testing all 6 brand color directions)
+       ===================================================================== -->
+  <div class="w-full border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 backdrop-blur-sm text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-[var(--text-muted)]">
+        <span class="tracking-[0.2em] text-[10px] font-medium">colour direction</span>
+        <span class="hidden sm:inline text-[var(--border-subtle)]">|</span>
+        <span id="active-palette-label" class="font-medium text-[var(--text-primary)]">quiet luxury</span>
+      </div>
+
+      <div id="palette-switcher" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="color palette options">
+        <button type="button" data-palette-btn="midnight" class="palette-btn px-2.5 py-1 rounded-full border border-[var(--border-subtle)] text-[11px] flex items-center gap-1.5 transition hover:border-[var(--text-primary)]" title="option a: midnight calme">
+          <span class="w-2.5 h-2.5 rounded-full" style="background:#162232"></span>
+          <span>midnight calme</span>
+        </button>
+        <button type="button" data-palette-btn="earth" class="palette-btn px-2.5 py-1 rounded-full border border-[var(--border-subtle)] text-[11px] flex items-center gap-1.5 transition hover:border-[var(--text-primary)]" title="option b: earth & stillness">
+          <span class="w-2.5 h-2.5 rounded-full" style="background:#2c3527"></span>
+          <span>earth &amp; stillness</span>
+        </button>
+        <button type="button" data-palette-btn="soft-touch" class="palette-btn px-2.5 py-1 rounded-full border border-[var(--border-subtle)] text-[11px] flex items-center gap-1.5 transition hover:border-[var(--text-primary)]" title="option c: soft touch">
+          <span class="w-2.5 h-2.5 rounded-full" style="background:#3b281d"></span>
+          <span>soft touch</span>
+        </button>
+        <button type="button" data-palette-btn="quiet-bloom" class="palette-btn px-2.5 py-1 rounded-full border border-[var(--border-subtle)] text-[11px] flex items-center gap-1.5 transition hover:border-[var(--text-primary)]" title="option d: quiet bloom">
+          <span class="w-2.5 h-2.5 rounded-full" style="background:#36222c"></span>
+          <span>quiet bloom</span>
+        </button>
+        <button type="button" data-palette-btn="coastal" class="palette-btn px-2.5 py-1 rounded-full border border-[var(--border-subtle)] text-[11px] flex items-center gap-1.5 transition hover:border-[var(--text-primary)]" title="option e: coastal stillness">
+          <span class="w-2.5 h-2.5 rounded-full" style="background:#1b3636"></span>
+          <span>coastal stillness</span>
+        </button>
+        <button type="button" data-palette-btn="quiet-luxury" class="palette-btn px-2.5 py-1 rounded-full border border-[var(--text-primary)] bg-[var(--bg-accent-dark)] text-[var(--text-inverse)] text-[11px] flex items-center gap-1.5 transition" title="option f: quiet luxury">
+          <span class="w-2.5 h-2.5 rounded-full" style="background:#bfb5a5"></span>
+          <span>quiet luxury</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MINIMALIST STICKY HEADER & NAVIGATION
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Compact Brand Logo Trigger -->
+      <button type="button" onclick="navigateTo('home')" class="text-left group focus:outline-none" aria-label="calme. home">
+        <div>
+          <span class="font-wordmark text-2xl sm:text-3xl lowercase tracking-tight block leading-none">
+            calme.
+          </span>
+          <span class="font-sans-clean text-[9px] lowercase tracking-[0.28em] text-[var(--text-muted)] block mt-1">
+            asmr &amp; wellness
+          </span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm lowercase tracking-wide" aria-label="main navigation">
+        <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-link py-1 border-b border-[var(--text-primary)] font-medium text-[var(--text-primary)] transition">
+          home
+        </button>
+        <button type="button" data-nav="asmr" onclick="navigateTo('asmr')" class="nav-link py-1 border-b border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition">
+          asmr experiences
+        </button>
+        <button type="button" data-nav="massage" onclick="navigateTo('massage')" class="nav-link py-1 border-b border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition">
+          massage therapy
+        </button>
+        <button type="button" data-nav="about" onclick="navigateTo('about')" class="nav-link py-1 border-b border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition">
+          about
+        </button>
+        <button type="button" data-nav="booking" onclick="navigateTo('booking')" class="nav-link py-1 border-b border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition">
+          booking &amp; faq
+        </button>
+      </nav>
+
+      <!-- Primary Header CTA + Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          onclick="navigateTo('booking')"
+          class="px-4 sm:px-5 py-2.5 rounded-full bg-[var(--bg-accent-dark)] text-[var(--text-inverse)] text-xs sm:text-sm lowercase tracking-wide hover:opacity-90 transition cursor-pointer"
+        >
+          book a session
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          onclick="toggleMobileMenu()"
+          class="lg:hidden p-2.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-primary)] hover:bg-[var(--bg-surface)] transition"
+          aria-label="toggle navigation menu"
+          aria-expanded="false"
+        >
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-5 space-y-2">
+      <button type="button" onclick="navigateTo('home'); toggleMobileMenu(false);" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition">home</button>
+      <button type="button" onclick="navigateTo('asmr'); toggleMobileMenu(false);" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition">asmr experiences</button>
+      <button type="button" onclick="navigateTo('massage'); toggleMobileMenu(false);" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition">massage therapy</button>
+      <button type="button" onclick="navigateTo('about'); toggleMobileMenu(false);" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition">about sam &amp; calme.</button>
+      <button type="button" onclick="navigateTo('booking'); toggleMobileMenu(false);" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition">booking &amp; faq</button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT CONTAINER (Multi-view switcher + all sections previewable)
+       ===================================================================== -->
+  <main class="flex-grow">
+
+    <!-- ===================================================================
+         VIEW 1: HOME
+         =================================================================== -->
+    <section id="view-home" class="page-view block">
+
+      <!-- HERO SECTION -->
+      <div class="relative sensory-canvas-waves border-b border-[var(--border-subtle)]">
+        <!-- Signature Flowing Parallel Sound Waves SVG -->
+        <svg
+          class="w-full h-32 sm:h-44 md:h-52 pointer-events-none select-none"
+          viewBox="0 0 1440 220"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M-40 95 C 220 25, 480 165, 760 92 C 1040 19, 1260 145, 1480 78" stroke="var(--wave-stroke)" stroke-width="1.25" />
+          <path d="M-40 115 C 220 45, 480 185, 760 112 C 1040 39, 1260 165, 1480 98" stroke="var(--wave-stroke)" stroke-width="1.1" />
+          <path d="M-40 135 C 220 65, 480 205, 760 132 C 1040 59, 1260 185, 1480 118" stroke="var(--wave-stroke)" stroke-width="1.25" />
+          <path d="M-40 155 C 220 85, 480 225, 760 152 C 1040 79, 1260 205, 1480 138" stroke="var(--wave-stroke)" stroke-width="1" />
+          <path d="M-40 175 C 220 105, 480 245, 760 172 C 1040 99, 1260 225, 1480 158" stroke="var(--wave-stroke)" stroke-width="0.9" />
+        </svg>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-8 pt-2 pb-20 sm:pb-28 text-center">
+          <!-- Primary Logo Lockup: calme. + asmr & wellness -->
+          <div class="inline-flex flex-col items-center mb-8 sm:mb-10">
+            <h1 class="font-wordmark text-5xl sm:text-7xl md:text-8xl lowercase tracking-tight leading-none text-[var(--text-primary)]">
+              calme.
+            </h1>
+
+            <p class="font-sans-clean text-xs sm:text-sm lowercase tracking-[0.34em] text-[var(--text-secondary)] mt-4">
+              asmr &amp; wellness
+            </p>
+          </div>
+
+          <!-- Editorial Hero Headline -->
+          <h2 class="font-editorial text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight leading-[1.1] max-w-3xl mx-auto text-[var(--text-primary)]">
+            experience a different kind of calm.
+          </h2>
+
+          <p class="mt-6 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto text-[var(--text-secondary)] font-light">
+            a contemporary sensory wellness studio offering unhurried, in-person asmr experiences and restorative massage therapy.
+          </p>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <button
+              type="button"
+              onclick="navigateTo('asmr')"
+              class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[var(--bg-accent-dark)] text-[var(--text-inverse)] text-sm lowercase tracking-wide hover:opacity-90 transition cursor-pointer"
+            >
+              discover asmr
+            </button>
+            <button
+              type="button"
+              onclick="navigateTo('massage')"
+              class="w-full sm:w-auto px-7 py-3.5 rounded-full border border-[var(--text-primary)]/30 bg-[var(--bg-card)]/80 text-[var(--text-primary)] text-sm lowercase tracking-wide hover:border-[var(--text-primary)] transition cursor-pointer"
+            >
+              explore treatments
+            </button>
+          </div>
+
+          <p class="mt-6 text-xs lowercase tracking-[0.2em] text-[var(--text-muted)]">
+            gentle sounds. thoughtful touch. professional care.
+          </p>
+        </div>
+      </div>
+
+      <!-- PRIORITY ASMR INTRODUCTION + INTERACTIVE SENSORY PREVIEW -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-20 sm:py-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <!-- Left Narrative -->
+          <div class="lg:col-span-6 space-y-5">
+            <span class="text-xs lowercase tracking-[0.26em] text-[var(--text-muted)] block">
+              signature sensory offering
+            </span>
+            <h2 class="font-editorial text-3xl sm:text-5xl leading-[1.12] font-normal">
+              what is in-person asmr, and why experience it live?
+            </h2>
+            <p class="text-base leading-relaxed text-[var(--text-secondary)]">
+              <strong class="font-medium text-[var(--text-primary)]">asmr</strong> (autonomous sensory meridian response) describes a deeply calming, settling sensation—often felt as gentle tingling, quietness in the mind, or a drop in tension—sparked by soft sounds, slow visual focus, and unhurried tactile cues.
+            </p>
+            <p class="text-base leading-relaxed text-[var(--text-secondary)]">
+              unlike watching a video on a screen, an in-person session at <span class="font-wordmark font-semibold">calme.</span> places you inside a warm, softly lit studio room where subtle acoustic textures, feather-light brushes, and intentional pacing are tailored to your nervous system.
+            </p>
+
+            <div class="pt-2 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onclick="navigateTo('booking')"
+                class="px-6 py-3 rounded-full bg-[var(--bg-accent-dark)] text-[var(--text-inverse)] text-sm lowercase tracking-wide hover:opacity-90 transition cursor-pointer"
+              >
+                book an asmr session
+              </button>
+              <button
+                type="button"
+                onclick="navigateTo('asmr')"
+                class="text-sm lowercase underline underline-offset-4 text-[var(--text-primary)] hover:text-[var(--text-secondary)] transition cursor-pointer"
+              >
+                see full asmr guide
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Atmospheric Sensory Card + Interactive Trigger Explorer -->
+          <div class="lg:col-span-6">
+            <div class="rounded-3xl border border-[var(--border-subtle)] sensory-canvas-linen p-6 sm:p-8 shadow-sm">
+              <!-- Custom SVG Sensory Illustration: Soft Brush & Ripple Study -->
+              <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/85 p-6 mb-6">
+                <div class="flex items-center justify-between text-[11px] lowercase tracking-[0.22em] text-[var(--text-muted)] mb-4">
+                  <span>sensory cue preview</span>
+                  <span id="home-cue-pace">slow · unhurried</span>
+                </div>
+
+                <svg class="w-full h-36 sm:h-40" viewBox="0 0 480 150" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="abstract flowing sound and ripple study">
+                  <!-- Concentric calm ripples -->
+                  <ellipse cx="150" cy="75" rx="42" ry="20" stroke="var(--wave-stroke)" stroke-width="1.2" class="gentle-float" />
+                  <ellipse cx="150" cy="75" rx="76" ry="36" stroke="var(--wave-stroke)" stroke-width="1" />
+                  <ellipse cx="150" cy="75" rx="112" ry="52" stroke="var(--wave-stroke)" stroke-width="0.8" />
+                  <!-- Flowing acoustic wave ribbon across right side -->
+                  <path id="home-wave-path-1" d="M235 65 C 280 28, 330 102, 380 65 C 415 38, 445 85, 468 68" stroke="var(--text-primary)" stroke-width="1.6" stroke-linecap="round" />
+                  <path id="home-wave-path-2" d="M235 82 C 280 45, 330 119, 380 82 C 415 55, 445 102, 468 85" stroke="var(--wave-stroke)" stroke-width="1.2" stroke-linecap="round" />
+                  <path d="M235 99 C 280 62, 330 136, 380 99 C 415 72, 445 119, 468 102" stroke="var(--wave-stroke)" stroke-width="1" stroke-linecap="round" />
+                  <!-- Soft brush bristle motif -->
+                  <path d="M86 118 L 136 68" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round" />
+                  <path d="M132 64 C 144 50, 162 48, 168 58 C 174 68, 160 84, 142 74 Z" fill="var(--bg-surface)" stroke="var(--text-primary)" stroke-width="1.3" />
+                </svg>
+
+                <div class="mt-3 pt-3 border-t border-[var(--border-subtle)]">
+                  <p id="home-cue-title" class="font-editorial text-xl text-[var(--text-primary)]">
+                    soft natural-bristle brushing
+                  </p>
+                  <p id="home-cue-desc" class="text-sm text-[var(--text-secondary)] mt-1 leading-relaxed">
+                    light, rhythmic sweeps along the forearms, hands, and near the outer ear to encourage quiet focus and somatic ease.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Interactive Cue Pills -->
+              <div class="flex flex-wrap gap-2" role="group" aria-label="select sensory cue to preview">
+                <button type="button" onclick="selectHomeCue('brushing')" data-home-cue="brushing" class="home-cue-btn px-3.5 py-2 rounded-full text-xs lowercase border border-[var(--text-primary)] bg-[var(--bg-accent-dark)] text-[var(--text-inverse)] transition cursor-pointer">
+                  soft brushing
+                </button>
+                <button type="button" onclick="selectHomeCue('scalp')" data-home-cue="scalp" class="home-cue-btn px-3.5 py-2 rounded-full text-xs lowercase border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--text-primary)] transition cursor-pointer">
+                  scalp &amp; hair tracing
+                </button>
+                <button type="button" onclick="selectHomeCue('tapping')" data-home-cue="tapping" class="home-cue-btn px-3.5 py-2 rounded-full text-xs lowercase border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--text-primary)] transition cursor-pointer">
+                  gentle wood &amp; glass tapping
+                </button>
+                <button type="button" onclick="selectHomeCue('ripples')" data-home-cue="ripples" class="home-cue-btn px-3.5 py-2 rounded-full text-xs lowercase border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--text-primary)] transition cursor-pointer">
+                  water ripples &amp; stillness
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICES OVERVIEW (2 PILLARS) -->
+      <div class="border-y border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="text-xs lowercase tracking-[0.26em] text-[var(--text-muted)]">services</span>
+            <h2 class="font-editorial text-3xl sm:text-5xl font-normal mt-2">
+              two intentional ways to unwind.
+            </h2>
+            <p class="mt-4 text-sm sm:text-base text-[var(--text-secondary)]">
+              designed as a calm alternative to rushed clinics and loud, crowded day spas.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
+            <!-- Card 1: ASMR Experiences -->
+            <article class="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-7 sm:p-8 flex flex-col justify-between transition hover:-translate-y-0.5">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <span class="text-[11px] lowercase tracking-[0.22em] px-3 py-1 rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)]">
+                    sensory studio
+                  </span>
+                  <span class="font-editorial italic text-lg text-[var(--text-muted)]">01</span>
+                </div>
+                <h3 class="font-editorial text-2xl sm:text-3xl font-normal mb-3">
+                  asmr experiences
+                </h3>
+                <p class="text-sm leading-relaxed text-[var(--text-secondary)] mb-6">
+                  unhurried, in-person sensory sessions using soft brushes, gentle acoustic textures, and slow pacing to help quiet the mind.
+                </p>
+              </div>
+              <button
+                type="button"
+                onclick="navigateTo('asmr')"
+                class="w-full py-3 px-4 rounded-full border border-[var(--border-subtle)] text-xs sm:text-sm lowercase hover:bg-[var(--bg-accent-dark)] hover:text-[var(--text-inverse)] hover:border-[var(--bg-accent-dark)] transition cursor-pointer"
+              >
+                explore asmr experiences →
+              </button>
+            </article>
+
+            <!-- Card 2: Massage Therapy -->
+            <article class="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-7 sm:p-8 flex flex-col justify-between transition hover:-translate-y-0.5">
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <span class="text-[11px] lowercase tracking-[0.22em] px-3 py-1 rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)]">
+                    bodywork
+                  </span>
+                  <span class="font-editorial italic text-lg text-[var(--text-muted)]">02</span>
+                </div>
+                <h3 class="font-editorial text-2xl sm:text-3xl font-normal mb-3">
+                  massage therapy
+                </h3>
+                <p class="text-sm leading-relaxed text-[var(--text-secondary)] mb-6">
+                  personalized massage therapy in a calm setting—combining tension relief, gentle pacing, and a restorative studio atmosphere.
+                </p>
+              </div>
+              <button
+                type="button"
+                onclick="navigateTo('massage')"
+                class="w-full py-3 px-4 rounded-full border border-[var(--border-subtle)] text-xs sm:text-sm lowercase hover:bg-[var(--bg-accent-dark)] hover:text-[var(--text-inverse)] hover:border-[var(--bg-accent-dark)] transition cursor-pointer"
+              >
+                view massage therapy →
+              </button>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABOUT SECTION ON HOME PAGE -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-20 sm:py-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl border border-[var(--border-subtle)] sensory-canvas-waves p-8 sm:p-10 min-h-[24rem] flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="font-wordmark text-2xl lowercase">calme.</span>
+                <span class="text-[11px] lowercase tracking-[0.22em] text-[var(--text-muted)]">sensory studio</span>
+              </div>
+
+              <!-- Minimalist architectural arch & ripple SVG -->
+              <svg class="w-full h-44 my-4" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M65 150 V 78 A 95 68 0 0 1 255 78 V 150" stroke="var(--text-primary)" stroke-width="1.2" />
+                <path d="M88 150 V 84 A 72 50 0 0 1 232 84 V 150" stroke="var(--wave-stroke)" stroke-width="1" />
+                <path d="M112 150 V 90 A 48 32 0 0 1 208 90 V 150" stroke="var(--wave-stroke)" stroke-width="1" />
+                <circle cx="160" cy="112" r="5" fill="var(--text-primary)" opacity="0.7" />
+              </svg>
+
+              <div>
+                <p class="font-editorial italic text-xl text-[var(--text-primary)]">
+                  “the art of slowing down.”
+                </p>
+                <p class="text-xs text-[var(--text-muted)] mt-1 lowercase">
+                  quiet sensory studio
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-5">
+            <span class="text-xs lowercase tracking-[0.26em] text-[var(--text-muted)] block">
+              about calme.
+            </span>
+            <h2 class="font-editorial text-3xl sm:text-5xl font-normal leading-[1.12]">
+              thoughtful bodywork meets sensory stillness.
+            </h2>
+            <p class="text-base leading-relaxed text-[var(--text-secondary)]">
+              many people arrive carrying both physical muscle tension and mental overstimulation. while massage helps release tight tissue, calm environments and gentle sensory pacing help the nervous system truly settle.
+            </p>
+            <p class="text-base leading-relaxed text-[var(--text-secondary)]">
+              blending attentive care with thoughtful sensory design, <span class="font-wordmark font-semibold">calme.</span> was created as an approachable, quietly luxurious space where curiosity is welcomed and every detail is intentional.
+            </p>
+            <div class="pt-2">
+              <button
+                type="button"
+                onclick="navigateTo('about')"
+                class="px-6 py-3 rounded-full border border-[var(--text-primary)]/35 text-sm lowercase hover:bg-[var(--bg-surface)] transition cursor-pointer"
+              >
+                read our story &amp; philosophy
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLOSING SECTION: FIND YOUR CALME. -->
+      <div class="sensory-canvas-dark py-20 sm:py-24 px-4 sm:px-8 text-center border-t border-[var(--border-subtle)]">
+        <div class="max-w-3xl mx-auto">
+          <p class="text-xs lowercase tracking-[0.3em] opacity-70 mb-3">
+            something quieter
+          </p>
+          <h2 class="font-editorial text-4xl sm:text-6xl font-normal">
+            find your calme.
+          </h2>
+          <p class="mt-4 text-sm sm:text-base opacity-80 max-w-xl mx-auto leading-relaxed">
+            reserve an in-person asmr session or massage therapy appointment at our studio.
+          </p>
+          <div class="mt-8">
+            <button
+              type="button"
+              onclick="navigateTo('booking')"
+              class="px-8 py-3.5 rounded-full bg-[var(--bg-primary)] text-[var(--text-primary)] text-sm lowercase tracking-wide hover:opacity-90 transition cursor-pointer"
+            >
+              book your appointment
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 2: ASMR EXPERIENCES (PRIORITY PAGE)
+         =================================================================== -->
+    <section id="view-asmr" class="page-view hidden">
+      <div class="sensory-canvas-waves border-b border-[var(--border-subtle)] py-16 sm:py-24 px-4 sm:px-8">
+        <div class="max-w-5xl mx-auto">
+          <span class="text-xs lowercase tracking-[0.26em] text-[var(--text-muted)]">priority sensory experience</span>
+          <h1 class="font-editorial text-4xl sm:text-6xl font-normal mt-3 leading-[1.08]">
+            in-person asmr crafted for quiet restoration.
+          </h1>
+          <p class="mt-5 text-base sm:text-lg text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+            at <span class="font-wordmark font-semibold">calme.</span>, asmr is not a performance or a screen distraction—it is a calm, tactile studio session where gentle sounds, slow pacing, and attentive cues help you soften out of daily overstimulation.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <button type="button" onclick="selectServiceAndBook('asmr experience (60 min)')" class="px-7 py-3.5 rounded-full bg-[var(--bg-accent-dark)] text-[var(--text-inverse)] text-sm lowercase tracking-wide hover:opacity-90 transition cursor-pointer">
+              book an asmr experience
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-24 space-y-20">
+        <!-- What Happens During a Session -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-7">
+            <span class="text-xs lowercase tracking-[0.22em] text-[var(--text-muted)]">step 01 · arrival</span>
+            <h2 class="font-editorial text-2xl font-normal mt-2 mb-3">unhurried check-in</h2>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              no prior asmr experience is needed. we begin with a quiet conversation about what feels relaxing to you—and any sounds, paces, or personal boundaries you prefer to avoid.
+            </p>
+          </div>
+          <div class="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-7">
+            <span class="text-xs lowercase tracking-[0.22em] text-[var(--text-muted)]">step 02 · immersion</span>
+            <h2 class="font-editorial text-2xl font-normal mt-2 mb-3">layered sensory cues</h2>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              sessions move gently through curated auditory and tactile techniques—such as soft brushes, light fingertips, gentle tapping, or calm water and fabric textures.
+            </p>
+          </div>
+          <div class="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-7">
+            <span class="text-xs lowercase tracking-[0.22em] text-[var(--text-muted)]">step 03 · unhurried close</span>
+            <h2 class="font-editorial text-2xl font-normal mt-2 mb-3">grounded transition</h2>
+            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+              we wrap up softly with time to breathe and re-orient so you can carry that quiet, settled feeling smoothly back into your day.
+            </p>
+          </div>
+        </div>
+
+        <!-- How Calme Differs from Traditional Spas & Clinics -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div class="space-y-4">
+            <span class="text-xs lowercase tracking-[0.24em] text-[var(--text-muted)]">why calme.</span>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-normal">
+              not a clinical exam room. not a noisy spa.
+            </h2>
+            <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+              conventional clinics can feel hurried and sterile, while traditional spas sometimes lean into theatrical clichés or bright, crowded lounges. at <span class="font-wordmark font-semibold">calme.</span>, every choice—from warm lighting and natural textures to sam’s attentive, professional presence—supports quiet rest.
+            </p>
+          </div>
+          <div class="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/70 p-7 space-y-3 text-sm text-[var(--text-secondary)]">
+            <div class="flex items-start gap-3">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--text-primary)] shrink-0"></span>
+              <p><strong class="text-[var(--text-primary)] font-medium">intimate &amp; private:</strong> quiet studio setting focused on calm attention rather than rush.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--text-primary)] shrink-0"></span>
+              <p><strong class="text-[var(--text-primary)] font-medium">beginner-friendly:</strong> ideal whether you experience asmr tingles regularly or simply enjoy gentle sensory relaxation.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--text-primary)] shrink-0"></span>
+              <p><strong class="text-[var(--text-primary)] font-medium">rooted in professional care:</strong> led by an rmt who understands comfort, boundaries, and body awareness.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 3: MASSAGE THERAPY
+         =================================================================== -->
+    <section id="view-massage" class="page-view hidden">
+      <div class="sensory-canvas-waves border-b border-[var(--border-subtle)] py-16 sm:py-24 px-4 sm:px-8">
+        <div class="max-w-5xl mx-auto">
+          <span class="text-xs lowercase tracking-[0.26em] text-[var(--text-muted)]">massage therapy · in-person studio</span>
+          <h1 class="font-editorial text-4xl sm:text-6xl font-normal mt-3 leading-[1.08]">
+            thoughtful bodywork with calm precision.
+          </h1>
+          <p class="mt-5 text-base sm:text-lg text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+            our in-person massage sessions relieve everyday muscular tension while honoring the unhurried, sensory-conscious pace of <span class="font-wordmark font-semibold">calme.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-14">
+          <div class="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-7 flex flex-col justify-between">
+            <div>
+              <span class="text-xs lowercase tracking-[0.2em] text-[var(--text-muted)]">60 minutes</span>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-normal mt-2 mb-3">targeted tension relief</h2>
+              <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+                focused treatment for neck, shoulder, upper-back, or lower-body strain—ideal when you want steady relief and nervous-system down-regulation.
+              </p>
+            </div>
+            <button type="button" onclick="selectServiceAndBook('massage therapy (60 min)')" class="mt-7 w-full py-3 rounded-full bg-[var(--bg-accent-dark)] text-[var(--text-inverse)] text-xs sm:text-sm lowercase hover:opacity-90 transition cursor-pointer">
+              select 60 min session
+            </button>
+          </div>
+
+          <div class="rounded-3xl border border-[var(--text-primary)]/40 bg-[var(--bg-card)] p-7 flex flex-col justify-between">
+            <div>
+              <span class="text-xs lowercase tracking-[0.2em] text-[var(--text-muted)]">75 minutes · most popular</span>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-normal mt-2 mb-3">restorative full-body</h2>
+              <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+                balanced, unhurried bodywork addressing key tension patterns across the back, shoulders, and limbs with soothing, adaptable pressure.
+              </p>
+            </div>
+            <button type="button" onclick="selectServiceAndBook('massage therapy (75 min)')" class="mt-7 w-full py-3 rounded-full bg-[var(--bg-accent-dark)] text-[var(--text-inverse)] text-xs sm:text-sm lowercase hover:opacity-90 transition cursor-pointer">
+              select 75 min session
+            </button>
+          </div>
+
+          <div class="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-7 flex flex-col justify-between">
+            <div>
+              <span class="text-xs lowercase tracking-[0.2em] text-[var(--text-muted)]">90 minutes</span>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-normal mt-2 mb-3">extended deep unwind</h2>
+              <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+                generous time for thorough therapeutic care plus slow decompression so your body can soften without feeling rushed at the end.
+              </p>
+            </div>
+            <button type="button" onclick="selectServiceAndBook('massage therapy (90 min)')" class="mt-7 w-full py-3 rounded-full bg-[var(--bg-accent-dark)] text-[var(--text-inverse)] text-xs sm:text-sm lowercase hover:opacity-90 transition cursor-pointer">
+              select 90 min session
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/65 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <h3 class="font-editorial text-2xl font-normal">session receipts &amp; insurance note</h3>
+            <p class="text-sm text-[var(--text-secondary)] mt-1.5 leading-relaxed">
+              we also offer direct billing to most insurance providers, and you can ask about receipt options when booking if you plan to submit eligible massage therapy visits to an extended health plan; standalone asmr sessions are non-clinical wellness experiences.
+            </p>
+          </div>
+          <button type="button" onclick="navigateTo('booking')" class="px-6 py-3 rounded-full border border-[var(--text-primary)] text-sm lowercase whitespace-nowrap hover:bg-[var(--bg-accent-dark)] hover:text-[var(--text-inverse)] transition cursor-pointer">
+            view faqs &amp; book
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 4: ABOUT CALME.
+         =================================================================== -->
+    <section id="view-about" class="page-view hidden">
+      <div class="sensory-canvas-waves border-b border-[var(--border-subtle)] py-16 sm:py-24 px-4 sm:px-8">
+        <div class="max-w-5xl mx-auto">
+          <span class="text-xs lowercase tracking-[0.26em] text-[var(--text-muted)]">about calme.</span>
+          <h1 class="font-editorial text-4xl sm:text-6xl font-normal mt-3 leading-[1.08]">
+            a moment to reconnect in a quieter space.
+          </h1>
+          <p class="mt-5 text-base sm:text-lg text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+            founded by registered massage therapist sam, <span class="font-wordmark font-semibold">calme.</span> bridges professional care with sensory relaxation—offering accessible luxury without pretension.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-8 py-16 sm:py-24 space-y-12">
+        <div class="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-8 sm:p-10 space-y-5">
+          <h2 class="font-editorial text-3xl font-normal">sam’s story &amp; philosophy</h2>
+          <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+            through years of working as a registered massage therapist, sam saw how often people arrived carrying both physical muscle tension and mental overstimulation. while massage helped release tight tissue, many clients also responded deeply to quiet environments, soft textures, and gentle sensory pacing.
+          </p>
+          <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+            <span class="font-wordmark font-semibold">calme.</span> was created to give our studio community a space where in-person asmr and registered massage therapy coexist naturally—grounded in respect, consent, warmth, and clinical professionalism.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 p-6">
+            <h3 class="font-editorial text-xl font-normal mb-2">accessible luxury</h3>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+              thoughtful design, calm lighting, and high standards—warm and welcoming rather than intimidating.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 p-6">
+            <h3 class="font-editorial text-xl font-normal mb-2">sensory intention</h3>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+              every sound, texture, and transition is chosen to lower sensory noise rather than add to it.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 p-6">
+            <h3 class="font-editorial text-xl font-normal mb-2">professional trust</h3>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+              guided by an rmt with clear communication, customizable comfort, and care you can rely on.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 5: BOOKING & FAQ
+         =================================================================== -->
+    <section id="view-booking" class="page-view hidden">
+      <div class="sensory-canvas-waves border-b border-[var(--border-subtle)] py-16 sm:py-24 px-4 sm:px-8">
+        <div class="max-w-5xl mx-auto">
+          <span class="text-xs lowercase tracking-[0.26em] text-[var(--text-muted)]">reservations &amp; answers</span>
+          <h1 class="font-editorial text-4xl sm:text-6xl font-normal mt-3 leading-[1.08]">
+            book your visit &amp; explore common questions.
+          </h1>
+          <p class="mt-5 text-base sm:text-lg text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+            choose a service below to prepare your booking request at our studio, and browse answers about asmr sessions, massage therapy, insurance, and policies.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <!-- Left Column: Interactive Booking Request Form -->
+        <div class="lg:col-span-6">
+          <div class="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 sm:p-8">
+            <span class="text-xs lowercase tracking-[0.22em] text-[var(--text-muted)]">booking request</span>
+            <h2 class="font-editorial text-3xl font-normal mt-1 mb-6">reserve with calme.</h2>
+
+            <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+              <div>
+                <label for="booking-service" class="block text-xs lowercase tracking-[0.18em] text-[var(--text-muted)] mb-1.5">
+                  service
+                </label>
+                <select id="booking-service" class="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--text-primary)]">
+                  <option value="asmr experience (60 min)">asmr experience (60 min)</option>
+                  <option value="asmr experience (45 min — intro)">asmr experience (45 min — intro)</option>
+                  <option value="massage therapy (60 min)">massage therapy (60 min)</option>
+                  <option value="massage therapy (75 min)">massage therapy (75 min)</option>
+                  <option value="massage therapy (90 min)">massage therapy (90 min)</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="booking-name" class="block text-xs lowercase tracking-[0.18em] text-[var(--text-muted)] mb-1.5">
+                    your name
+                  </label>
+                  <input id="booking-name" type="text" required placeholder="alex morgan" class="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--text-primary)]" />
+                </div>
+                <div>
+                  <label for="booking-email" class="block text-xs lowercase tracking-[0.18em] text-[var(--text-muted)] mb-1.5">
+                    email address
+                  </label>
+                  <input id="booking-email" type="email" required placeholder="alex@example.com" class="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--text-primary)]" />
+                </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 p-6">
+              <h3 class="font-editorial text-xl font-normal mb-2">accessible luxury</h3>
+              <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                thoughtful design, calm lighting, and high standards—warm and welcoming rather than intimidating.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 p-6">
+              <h3 class="font-editorial text-xl font-normal mb-2">sensory intention</h3>
+              <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                every sound, texture, and transition is chosen to lower sensory noise rather than add to it.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 p-6">
+              <h3 class="font-editorial text-xl font-normal mb-2">steady care</h3>
+              <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                clear communication, customizable comfort, and unhurried attention you can rely on.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Expandable FAQ Accordion -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="mb-4">
+            <span class="text-xs lowercase tracking-[0.22em] text-[var(--text-muted)]">frequently asked questions</span>
+            <h2 class="font-editorial text-3xl font-normal mt-1">good to know before you arrive.</h2>
+          </div>
+
+          <div id="faq-list" class="space-y-3">
+            <!-- FAQ Item 1 -->
+            <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] overflow-hidden">
+              <button type="button" onclick="toggleFaq(0)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 text-sm font-medium lowercase cursor-pointer" aria-expanded="true">
+                <span>what is asmr?</span>
+                <span id="faq-icon-0" class="text-lg font-light">−</span>
+              </button>
+              <div id="faq-panel-0" class="px-6 pb-5 text-sm text-[var(--text-secondary)] leading-relaxed">
+                asmr stands for autonomous sensory meridian response—a calm, settling sensation often experienced as gentle tingles or deep relaxation in response to soft sounds, slow movements, or attentive tactile cues.
+              </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] overflow-hidden">
+              <button type="button" onclick="toggleFaq(1)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 text-sm font-medium lowercase cursor-pointer" aria-expanded="false">
+                <span>do i need previous asmr experience?</span>
+                <span id="faq-icon-1" class="text-lg font-light">+</span>
+              </button>
+              <div id="faq-panel-1" class="hidden px-6 pb-5 text-sm text-[var(--text-secondary)] leading-relaxed">
+                not at all. many guests book simply because they want a quiet, unhurried place to decompress. you do not need to feel specific "tingles" to benefit from calm sensory pacing.
+              </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] overflow-hidden">
+              <button type="button" onclick="toggleFaq(2)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 text-sm font-medium lowercase cursor-pointer" aria-expanded="false">
+                <span>what happens during an in-person asmr session?</span>
+                <span id="faq-icon-2" class="text-lg font-light">+</span>
+              </button>
+              <div id="faq-panel-2" class="hidden px-6 pb-5 text-sm text-[var(--text-secondary)] leading-relaxed">
+                after a brief check-in about your comfort preferences, you rest comfortably in a softly lit room while your practitioner guides gentle auditory and tactile cues—such as soft brushes, light tapping, or calm pacing—at your preferred level.
+              </div>
+            </div>
+
+            <!-- FAQ Item 4 -->
+            <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] overflow-hidden">
+              <button type="button" onclick="toggleFaq(3)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 text-sm font-medium lowercase cursor-pointer" aria-expanded="false">
+                <span>can massage therapy be submitted to insurance?</span>
+                <span id="faq-icon-3" class="text-lg font-light">+</span>
+              </button>
+              <div id="faq-panel-3" class="hidden px-6 pb-5 text-sm text-[var(--text-secondary)] leading-relaxed">
+                eligibility depends on your individual extended health plan and practitioner credentials. please check with your insurer or inquire during booking, as standalone asmr sessions are non-clinical wellness experiences.
+              </div>
+            </div>
+
+            <!-- FAQ Item 5 -->
+            <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] overflow-hidden">
+              <button type="button" onclick="toggleFaq(4)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 text-sm font-medium lowercase cursor-pointer" aria-expanded="false">
+                <span>what are your booking and cancellation policies?</span>
+                <span id="faq-icon-4" class="text-lg font-light">+</span>
+              </button>
+              <div id="faq-panel-4" class="hidden px-6 pb-5 text-sm text-[var(--text-secondary)] leading-relaxed">
+                because each appointment reserves dedicated studio time, we ask for advance notice if you need to reschedule or cancel. clear policy details are shared upon booking confirmation.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER WITH LOGO VARIATIONS, TAGLINES & PALETTE REMINDER
+       ===================================================================== -->
+  <footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 py-14 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[var(--border-subtle)]">
+        <div class="md:col-span-5 space-y-3">
+          <div class="font-wordmark text-3xl lowercase tracking-tight">calme.</div>
+          <p class="text-[10px] lowercase tracking-[0.3em] text-[var(--text-muted)]">asmr &amp; wellness · sensory studio</p>
+          <p class="text-sm text-[var(--text-secondary)] max-w-sm leading-relaxed">
+            a moment to reconnect. immersive asmr experiences and massage therapy in a calm studio setting.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2 text-sm lowercase">
+          <p class="text-[11px] lowercase tracking-[0.22em] text-[var(--text-muted)] mb-3">explore views</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="navigateTo('home')" class="text-left text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">home</button>
+            <button type="button" onclick="navigateTo('asmr')" class="text-left text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">asmr experiences</button>
+            <button type="button" onclick="navigateTo('massage')" class="text-left text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">massage therapy</button>
+            <button type="button" onclick="navigateTo('about')" class="text-left text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">about</button>
+            <button type="button" onclick="navigateTo('booking')" class="text-left text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">booking &amp; faq</button>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5">
+          <p class="text-[11px] lowercase tracking-[0.22em] text-[var(--text-muted)]">find your calme.</p>
+          <p class="font-editorial italic text-lg text-[var(--text-primary)]">
+            “experience a different kind of calm.”
+          </p>
+          <p class="text-xs text-[var(--text-muted)] lowercase">
+            tip: use the top bar to preview all 6 brand palettes.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)] lowercase">
+        <span>© calme. asmr &amp; wellness — calgary, alberta</span>
+        <span>abril fatface · cormorant garamond · dm sans</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       INTERACTIVE STATE & VIEW CONTROLLER SCRIPT
+       ===================================================================== -->
+  <script>
+    // Palette metadata for live exploration
+    const PALETTES = {
+      'midnight': { name: 'midnight calme (option a)' },
+      'earth': { name: 'earth & stillness (option b)' },
+      'soft-touch': { name: 'soft touch (option c)' },
+      'quiet-bloom': { name: 'quiet bloom (option d)' },
+      'coastal': { name: 'coastal stillness (option e)' },
+      'quiet-luxury': { name: 'quiet luxury (option f)' }
+    };
+
+    // Home sensory cue preview data
+    const HOME_CUES = {
+      brushing: {
+        pace: 'slow · unhurried',
+        title: 'soft natural-bristle brushing',
+        desc: 'light, rhythmic sweeps along the forearms, hands, and near the outer ear to encourage quiet focus and somatic ease.'
+      },
+      scalp: {
+        pace: 'delicate · grounding',
+        title: 'scalp & hair tracing',
+        desc: 'slow fingertip and brush movements across the crown and hairline designed to release tension and invite deep stillness.'
+      },
+      tapping: {
+        pace: 'gentle · rhythmic',
+        title: 'gentle wood & glass tapping',
+        desc: 'subtle, unhurried acoustic taps on warm wood and smooth surfaces for listeners who enjoy soft, crisp textures.'
+      },
+      ripples: {
+        pace: 'still · restorative',
+        title: 'water ripples & stillness',
+        desc: 'soft fluid motion and quiet pauses that evoke calm water and spacious rest away from everyday noise.'
+      }
+    };
+
+    // Initialize palette buttons on load
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('[data-palette-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const paletteKey = btn.getAttribute('data-palette-btn');
+          setPalette(paletteKey);
+        });
+      });
+    });
+
+    function setPalette(key) {
+      if (!PALETTES[key]) return;
+      document.body.setAttribute('data-palette', key);
+      const labelEl = document.getElementById('active-palette-label');
+      if (labelEl) {
+        labelEl.textContent = PALETTES[key].name;
+      }
+
+      document.querySelectorAll('[data-palette-btn]').forEach((btn) => {
+        const active = btn.getAttribute('data-palette-btn') === key;
+        if (active) {
+          btn.classList.add('border-[var(--text-primary)]', 'bg-[var(--bg-accent-dark)]', 'text-[var(--text-inverse)]');
+          btn.classList.remove('border-[var(--border-subtle)]');
+        } else {
+          btn.classList.remove('border-[var(--text-primary)]', 'bg-[var(--bg-accent-dark)]', 'text-[var(--text-inverse)]');
+          btn.classList.add('border-[var(--border-subtle)]');
+        }
+      });
+    }
+
+    function navigateTo(viewName) {
+      const views = document.querySelectorAll('.page-view');
+      views.forEach((view) => {
+        if (view.id === `view-${viewName}`) {
+          view.classList.remove('hidden');
+          view.classList.add('block');
+        } else {
+          view.classList.add('hidden');
+          view.classList.remove('block');
+        }
+      });
+
+      document.querySelectorAll('.nav-link').forEach((link) => {
+        const isCurrent = link.getAttribute('data-nav') === viewName;
+        if (isCurrent) {
+          link.classList.add('border-[var(--text-primary)]', 'font-medium', 'text-[var(--text-primary)]');
+          link.classList.remove('border-transparent', 'text-[var(--text-secondary)]');
+        } else {
+          link.classList.remove('border-[var(--text-primary)]', 'font-medium', 'text-[var(--text-primary)]');
+          link.classList.add('border-transparent', 'text-[var(--text-secondary)]');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu(forceState) {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      const toggleBtn = document.getElementById('mobile-menu-toggle');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+
+      const shouldOpen = typeof forceState === 'boolean'
+        ? forceState
+        : drawer.classList.contains('hidden');
+
+      if (shouldOpen) {
+        drawer.classList.remove('hidden');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        openIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        openIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      }
+    }
+
+    function selectHomeCue(cueKey) {
+      const cue = HOME_CUES[cueKey];
+      if (!cue) return;
+
+      document.getElementById('home-cue-pace').textContent = cue.pace;
+      document.getElementById('home-cue-title').textContent = cue.title;
+      document.getElementById('home-cue-desc').textContent = cue.desc;
+
+      document.querySelectorAll('.home-cue-btn').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-home-cue') === cueKey;
+        if (isSelected) {
+          btn.classList.add('border-[var(--text-primary)]', 'bg-[var(--bg-accent-dark)]', 'text-[var(--text-inverse)]');
+          btn.classList.remove('border-[var(--border-subtle)]', 'bg-[var(--bg-card)]', 'text-[var(--text-primary)]');
+        } else {
+          btn.classList.remove('border-[var(--text-primary)]', 'bg-[var(--bg-accent-dark)]', 'text-[var(--text-inverse)]');
+          btn.classList.add('border-[var(--border-subtle)]', 'bg-[var(--bg-card)]', 'text-[var(--text-primary)]');
+        }
+      });
+    }
+
+    function selectServiceAndBook(serviceValue) {
+      const serviceSelect = document.getElementById('booking-service');
+      if (serviceSelect) {
+        const optionExists = Array.from(serviceSelect.options).some((opt) => opt.value === serviceValue);
+        if (optionExists) {
+          serviceSelect.value = serviceValue;
+        }
+      }
+      navigateTo('booking');
+    }
+
+    function toggleFaq(index) {
+      const panel = document.getElementById(`faq-panel-${index}`);
+      const icon = document.getElementById(`faq-icon-${index}`);
+      if (!panel || !icon) return;
+
+      const isHidden = panel.classList.contains('hidden');
+      if (isHidden) {
+        panel.classList.remove('hidden');
+        icon.textContent = '−';
+      } else {
+        panel.classList.add('hidden');
+        icon.textContent = '+';
+      }
+    }
+
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+      const service = document.getElementById('booking-service').value;
+      const name = document.getElementById('booking-name').value.trim();
+      const email = document.getElementById('booking-email').value.trim();
+      const confirmation = document.getElementById('booking-confirmation');
+      const detail = document.getElementById('booking-summary-detail');
+
+      detail.textContent = `${name} (${email}) selected ${service}. Connect your live Wix Bookings / Jane / Acuity link here when publishing.`;
+      confirmation.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>

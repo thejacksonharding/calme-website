@@ -170,6 +170,18 @@
       text-transform: lowercase;
     }
 
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.45s ease, color 0.45s ease;
+      overflow-x: hidden;
+    }
+
+    .font-wordmark {
+      font-family: 'Abril Fatface', 'Playfair Display', Georgia, serif;
+      font-feature-settings: "kern" 1, "liga" 1;
+    }
+
     .font-editorial {
       font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
     }
@@ -217,7 +229,7 @@
       overflow: hidden;
     }
 
-        @keyframes gentleDrift {
+    @keyframes gentleDrift {
       0%, 100% {
         transform: translateY(0px);
       }
@@ -226,98 +238,13 @@
       }
     }
 
-    @keyframes calmeDrift {
-      0%, 100% {
-        transform: translate3d(-1.5%, -6px, 0) scale(1.03);
-      }
-      50% {
-        transform: translate3d(1.5%, 8px, 0) scale(1.03);
-      }
-    }
-
-    @keyframes calmeWaveSway {
-      0%, 100% {
-        transform: translateX(-12px);
-      }
-      50% {
-        transform: translateX(12px);
-      }
-    }
-
-    @keyframes calmeRise {
-      0% {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes calmeLetterWave {
-      0% {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes calmeLetterFloat {
-      0%, 100% {
-        transform: translateY(0px);
-      }
-      50% {
-        transform: translateY(-3.5px);
-      }
-    }
-
-    .calme-drift {
-      animation: calmeDrift 14s ease-in-out infinite;
-      will-change: transform;
-    }
-
-    .calme-wave-sway {
-      animation: calmeWaveSway 11s ease-in-out infinite;
-      will-change: transform;
-    }
-
-    .calme-wave-sway-slow {
-      animation: calmeWaveSway 16s ease-in-out infinite reverse;
-      will-change: transform;
-    }
-
-    .calme-rise {
-      opacity: 0;
-      animation: calmeRise 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .calme-letter {
-      display: inline-block;
-      opacity: 0;
-      animation:
-        calmeLetterWave 0.85s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 28ms + 120ms) forwards,
-        calmeLetterFloat 5.5s ease-in-out calc(var(--i, 0) * 95ms + 1100ms) infinite;
-      will-change: transform, opacity;
-    }
-
     .gentle-float {
       animation: gentleDrift 7s ease-in-out infinite;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .gentle-float,
-      .calme-drift,
-      .calme-wave-sway,
-      .calme-wave-sway-slow,
-      .calme-rise,
-      .calme-letter {
-        animation: none !important;
-        opacity: 1 !important;
-        transform: none !important;
+      .gentle-float {
+        animation: none;
       }
       * {
         transition-duration: 0.01ms !important;
@@ -349,31 +276,31 @@
       <div class="flex items-center gap-2 text-[var(--text-muted)]">
         <span class="tracking-[0.2em] text-[10px] font-medium">colour direction</span>
         <span class="hidden sm:inline text-[var(--border-subtle)]">|</span>
-        <span id="active-palette-label" class="font-medium text-[var(--text-primary)]">quiet luxury (option f)</span>
+        <span id="active-palette-label" class="font-medium text-[var(--text-primary)]">quiet luxury</span>
       </div>
 
       <div id="palette-switcher" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="color palette options">
-        <button type="button" data-palette-btn="midnight" class="palette-btn px-2.5 py-1 rounded-full border border-[var(--border-subtle)] text-[11px] flex items-center gap-1.5 transition hover:border-[var(--text-primary)] cursor-pointer" title="option a: midnight calme">
+        <button type="button" data-palette-btn="midnight" class="palette-btn px-2.5 py-1 rounded-full border border-[var(--border-subtle)] text-[11px] flex items-center gap-1.5 transition hover:border-[var(--text-primary)]" title="option a: midnight calme">
           <span class="w-2.5 h-2.5 rounded-full" style="background:#162232"></span>
           <span>midnight calme</span>
         </button>
-        <button type="button" data-palette-btn="earth" class="palette-btn px-2.5 py-1 rounded-full border border-[var(--border-subtle)] text-[11px] flex items-center gap-1.5 transition hover:border-[var(--text-primary)] cursor-pointer" title="option b: earth &amp; stillness">
+        <button type="button" data-palette-btn="earth" class="palette-btn px-2.5 py-1 rounded-full border border-[var(--border-subtle)] text-[11px] flex items-center gap-1.5 transition hover:border-[var(--text-primary)]" title="option b: earth & stillness">
           <span class="w-2.5 h-2.5 rounded-full" style="background:#2c3527"></span>
           <span>earth &amp; stillness</span>
         </button>
-        <button type="button" data-palette-btn="soft-touch" class="palette-btn px-2.5 py-1 rounded-full border border-[var(--border-subtle)] text-[11px] flex items-center gap-1.5 transition hover:border-[var(--text-primary)] cursor-pointer" title="option c: soft touch">
+        <button type="button" data-palette-btn="soft-touch" class="palette-btn px-2.5 py-1 rounded-full border border-[var(--border-subtle)] text-[11px] flex items-center gap-1.5 transition hover:border-[var(--text-primary)]" title="option c: soft touch">
           <span class="w-2.5 h-2.5 rounded-full" style="background:#3b281d"></span>
           <span>soft touch</span>
         </button>
-        <button type="button" data-palette-btn="quiet-bloom" class="palette-btn px-2.5 py-1 rounded-full border border-[var(--border-subtle)] text-[11px] flex items-center gap-1.5 transition hover:border-[var(--text-primary)] cursor-pointer" title="option d: quiet bloom">
+        <button type="button" data-palette-btn="quiet-bloom" class="palette-btn px-2.5 py-1 rounded-full border border-[var(--border-subtle)] text-[11px] flex items-center gap-1.5 transition hover:border-[var(--text-primary)]" title="option d: quiet bloom">
           <span class="w-2.5 h-2.5 rounded-full" style="background:#36222c"></span>
           <span>quiet bloom</span>
         </button>
-        <button type="button" data-palette-btn="coastal" class="palette-btn px-2.5 py-1 rounded-full border border-[var(--border-subtle)] text-[11px] flex items-center gap-1.5 transition hover:border-[var(--text-primary)] cursor-pointer" title="option e: coastal stillness">
+        <button type="button" data-palette-btn="coastal" class="palette-btn px-2.5 py-1 rounded-full border border-[var(--border-subtle)] text-[11px] flex items-center gap-1.5 transition hover:border-[var(--text-primary)]" title="option e: coastal stillness">
           <span class="w-2.5 h-2.5 rounded-full" style="background:#1b3636"></span>
           <span>coastal stillness</span>
         </button>
-        <button type="button" data-palette-btn="quiet-luxury" class="palette-btn px-2.5 py-1 rounded-full border border-[var(--text-primary)] bg-[var(--bg-accent-dark)] text-[var(--text-inverse)] text-[11px] flex items-center gap-1.5 transition cursor-pointer" title="option f: quiet luxury">
+        <button type="button" data-palette-btn="quiet-luxury" class="palette-btn px-2.5 py-1 rounded-full border border-[var(--text-primary)] bg-[var(--bg-accent-dark)] text-[var(--text-inverse)] text-[11px] flex items-center gap-1.5 transition" title="option f: quiet luxury">
           <span class="w-2.5 h-2.5 rounded-full" style="background:#bfb5a5"></span>
           <span>quiet luxury</span>
         </button>
@@ -387,7 +314,7 @@
   <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/90 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
       <!-- Compact Brand Logo Trigger -->
-      <button type="button" onclick="navigateTo('home')" class="text-left group focus:outline-none cursor-pointer" aria-label="calme. home">
+      <button type="button" onclick="navigateTo('home')" class="text-left group focus:outline-none" aria-label="calme. home">
         <div>
           <span class="font-wordmark text-2xl sm:text-3xl lowercase tracking-tight block leading-none">
             calme.
@@ -400,19 +327,19 @@
 
       <!-- Desktop Navigation -->
       <nav class="hidden lg:flex items-center gap-7 text-sm lowercase tracking-wide" aria-label="main navigation">
-        <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-link py-1 border-b border-[var(--text-primary)] font-medium text-[var(--text-primary)] transition cursor-pointer">
+        <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-link py-1 border-b border-[var(--text-primary)] font-medium text-[var(--text-primary)] transition">
           home
         </button>
-        <button type="button" data-nav="asmr" onclick="navigateTo('asmr')" class="nav-link py-1 border-b border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
+        <button type="button" data-nav="asmr" onclick="navigateTo('asmr')" class="nav-link py-1 border-b border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition">
           asmr experiences
         </button>
-        <button type="button" data-nav="massage" onclick="navigateTo('massage')" class="nav-link py-1 border-b border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
+        <button type="button" data-nav="massage" onclick="navigateTo('massage')" class="nav-link py-1 border-b border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition">
           massage therapy
         </button>
-        <button type="button" data-nav="about" onclick="navigateTo('about')" class="nav-link py-1 border-b border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
+        <button type="button" data-nav="about" onclick="navigateTo('about')" class="nav-link py-1 border-b border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition">
           about
         </button>
-        <button type="button" data-nav="booking" onclick="navigateTo('booking')" class="nav-link py-1 border-b border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
+        <button type="button" data-nav="booking" onclick="navigateTo('booking')" class="nav-link py-1 border-b border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition">
           booking &amp; faq
         </button>
       </nav>
@@ -431,7 +358,7 @@
           type="button"
           id="mobile-menu-toggle"
           onclick="toggleMobileMenu()"
-          class="lg:hidden p-2.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-primary)] hover:bg-[var(--bg-surface)] transition cursor-pointer"
+          class="lg:hidden p-2.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-primary)] hover:bg-[var(--bg-surface)] transition"
           aria-label="toggle navigation menu"
           aria-expanded="false"
         >
@@ -447,11 +374,11 @@
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-5 space-y-2">
-      <button type="button" onclick="navigateTo('home'); toggleMobileMenu(false);" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition cursor-pointer">home</button>
-      <button type="button" onclick="navigateTo('asmr'); toggleMobileMenu(false);" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition cursor-pointer">asmr experiences</button>
-      <button type="button" onclick="navigateTo('massage'); toggleMobileMenu(false);" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition cursor-pointer">massage therapy</button>
-      <button type="button" onclick="navigateTo('about'); toggleMobileMenu(false);" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition cursor-pointer">about sam &amp; calme.</button>
-      <button type="button" onclick="navigateTo('booking'); toggleMobileMenu(false);" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition cursor-pointer">booking &amp; faq</button>
+      <button type="button" onclick="navigateTo('home'); toggleMobileMenu(false);" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition">home</button>
+      <button type="button" onclick="navigateTo('asmr'); toggleMobileMenu(false);" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition">asmr experiences</button>
+      <button type="button" onclick="navigateTo('massage'); toggleMobileMenu(false);" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition">massage therapy</button>
+      <button type="button" onclick="navigateTo('about'); toggleMobileMenu(false);" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition">about sam &amp; calme.</button>
+      <button type="button" onclick="navigateTo('booking'); toggleMobileMenu(false);" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition">booking &amp; faq</button>
     </div>
   </header>
 
@@ -466,32 +393,26 @@
     <section id="view-home" class="page-view block">
 
       <!-- HERO SECTION -->
-      <div class="relative sensory-canvas-waves border-b border-[var(--border-subtle)] overflow-hidden">
-        <!-- Signature Flowing Parallel Sound Waves SVG (7 waves with calme-drift) -->
+      <div class="relative sensory-canvas-waves border-b border-[var(--border-subtle)]">
+        <!-- Signature Flowing Parallel Sound Waves SVG -->
         <svg
-          class="calme-drift w-full h-36 sm:h-48 md:h-56 pointer-events-none select-none"
-          viewBox="0 0 1440 240"
+          class="w-full h-32 sm:h-44 md:h-52 pointer-events-none select-none"
+          viewBox="0 0 1440 220"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           preserveAspectRatio="none"
           aria-hidden="true"
         >
-          <g class="calme-wave-sway">
-            <path d="M-60 75 C 220 5, 480 145, 760 72 C 1040 -1, 1260 125, 1500 58" stroke="var(--wave-stroke)" stroke-width="1.25" />
-            <path d="M-60 95 C 220 25, 480 165, 760 92 C 1040 19, 1260 145, 1500 78" stroke="var(--wave-stroke)" stroke-width="1.15" />
-            <path d="M-60 115 C 220 45, 480 185, 760 112 C 1040 39, 1260 165, 1500 98" stroke="var(--wave-stroke)" stroke-width="1.25" />
-            <path d="M-60 135 C 220 65, 480 205, 760 132 C 1040 59, 1260 185, 1500 118" stroke="var(--wave-stroke)" stroke-width="1.1" />
-          </g>
-          <g class="calme-wave-sway-slow">
-            <path d="M-60 155 C 220 85, 480 225, 760 152 C 1040 79, 1260 205, 1500 138" stroke="var(--wave-stroke)" stroke-width="1.2" />
-            <path d="M-60 175 C 220 105, 480 245, 760 172 C 1040 99, 1260 225, 1500 158" stroke="var(--wave-stroke)" stroke-width="1" />
-            <path d="M-60 195 C 220 125, 480 265, 760 192 C 1040 119, 1260 245, 1500 178" stroke="var(--wave-stroke)" stroke-width="0.9" />
-          </g>
+          <path d="M-40 95 C 220 25, 480 165, 760 92 C 1040 19, 1260 145, 1480 78" stroke="var(--wave-stroke)" stroke-width="1.25" />
+          <path d="M-40 115 C 220 45, 480 185, 760 112 C 1040 39, 1260 165, 1480 98" stroke="var(--wave-stroke)" stroke-width="1.1" />
+          <path d="M-40 135 C 220 65, 480 205, 760 132 C 1040 59, 1260 185, 1480 118" stroke="var(--wave-stroke)" stroke-width="1.25" />
+          <path d="M-40 155 C 220 85, 480 225, 760 152 C 1040 79, 1260 205, 1480 138" stroke="var(--wave-stroke)" stroke-width="1" />
+          <path d="M-40 175 C 220 105, 480 245, 760 172 C 1040 99, 1260 225, 1480 158" stroke="var(--wave-stroke)" stroke-width="0.9" />
         </svg>
 
         <div class="max-w-5xl mx-auto px-4 sm:px-8 pt-2 pb-20 sm:pb-28 text-center">
           <!-- Primary Logo Lockup: calme. + asmr & wellness -->
-          <div class="calme-rise inline-flex flex-col items-center mb-8 sm:mb-10">
+          <div class="inline-flex flex-col items-center mb-8 sm:mb-10">
             <h1 class="font-wordmark text-5xl sm:text-7xl md:text-8xl lowercase tracking-tight leading-none text-[var(--text-primary)]">
               calme.
             </h1>
@@ -501,17 +422,17 @@
             </p>
           </div>
 
-          <!-- Editorial Hero Headline with letter-by-letter wave animation -->
-          <h2 id="hero-wave-headline" aria-label="experience a different kind of calm." class="font-editorial text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight leading-[1.1] max-w-3xl mx-auto text-[var(--text-primary)]">
+          <!-- Editorial Hero Headline -->
+          <h2 class="font-editorial text-3xl sm:text-5xl md:text-6xl font-normal tracking-tight leading-[1.1] max-w-3xl mx-auto text-[var(--text-primary)]">
             experience a different kind of calm.
           </h2>
 
-          <p class="calme-rise mt-6 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto text-[var(--text-secondary)] font-light" style="animation-delay: 0.22s;">
+          <p class="mt-6 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto text-[var(--text-secondary)] font-light">
             a contemporary sensory wellness studio offering unhurried, in-person asmr experiences and restorative massage therapy.
           </p>
 
           <!-- Primary & Secondary CTAs -->
-          <div class="calme-rise mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5" style="animation-delay: 0.34s;">
+          <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <button
               type="button"
               onclick="navigateTo('asmr')"
@@ -527,6 +448,10 @@
               explore treatments
             </button>
           </div>
+
+          <p class="mt-6 text-xs lowercase tracking-[0.2em] text-[var(--text-muted)]">
+            gentle sounds. thoughtful touch. professional care.
+          </p>
         </div>
       </div>
 
@@ -536,36 +461,47 @@
           <!-- Left Narrative -->
           <div class="lg:col-span-6 space-y-5">
             <span class="text-xs lowercase tracking-[0.26em] text-[var(--text-muted)] block">
-              the art of slowing down
+              signature sensory offering
             </span>
-            <h2 class="font-editorial text-3xl sm:text-5xl font-normal leading-[1.12] text-[var(--text-primary)]">
-              what is asmr?
+            <h2 class="font-editorial text-3xl sm:text-5xl leading-[1.12] font-normal">
+              what is in-person asmr, and why experience it live?
             </h2>
-            <div class="space-y-4 text-sm sm:text-base leading-relaxed text-[var(--text-secondary)] font-light">
-              <p>
-                asmr (autonomous sensory meridian response) describes a deeply calming, settling sensation often felt as gentle tingling, quietness in the mind, or a drop in tension. brought on by soft sounds, slow visual focus, and unhurried tactile cues, this sensation of calme is our gift to you.
-              </p>
-              <p>
-                unlike watching a video on a screen, an in-person session at calme places you inside our softly lit studio room where subtle textures, feather-light brushes, and intentional pacing are adapted to slow down your mind and your nervous system.
-              </p>
-            </div>
-            <div class="pt-2">
+            <p class="text-base leading-relaxed text-[var(--text-secondary)]">
+              <strong class="font-medium text-[var(--text-primary)]">asmr</strong> (autonomous sensory meridian response) describes a deeply calming, settling sensation—often felt as gentle tingling, quietness in the mind, or a drop in tension—sparked by soft sounds, slow visual focus, and unhurried tactile cues.
+            </p>
+            <p class="text-base leading-relaxed text-[var(--text-secondary)]">
+              unlike watching a video on a screen, an in-person session at <span class="font-wordmark font-semibold">calme.</span> places you inside a warm, softly lit studio room where subtle acoustic textures, feather-light brushes, and intentional pacing are tailored to your nervous system.
+            </p>
+
+            <div class="pt-2 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onclick="navigateTo('booking')"
+                class="px-6 py-3 rounded-full bg-[var(--bg-accent-dark)] text-[var(--text-inverse)] text-sm lowercase tracking-wide hover:opacity-90 transition cursor-pointer"
+              >
+                book an asmr session
+              </button>
               <button
                 type="button"
                 onclick="navigateTo('asmr')"
-                class="inline-flex items-center gap-2 text-sm lowercase border-b border-[var(--text-primary)] pb-1 hover:opacity-70 transition cursor-pointer"
+                class="text-sm lowercase underline underline-offset-4 text-[var(--text-primary)] hover:text-[var(--text-secondary)] transition cursor-pointer"
               >
-                <span>learn how an in-person session unfolds</span>
-                <span aria-hidden="true">→</span>
+                see full asmr guide
               </button>
             </div>
           </div>
 
-          <!-- Right Atmospheric Sensory Box -->
+          <!-- Right Atmospheric Sensory Card + Interactive Trigger Explorer -->
           <div class="lg:col-span-6">
             <div class="rounded-3xl border border-[var(--border-subtle)] sensory-canvas-linen p-6 sm:p-8 shadow-sm">
-              <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/85 p-6 sm:p-8">
-                <svg class="w-full h-44 sm:h-52" viewBox="0 0 480 150" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="abstract flowing sound and ripple study">
+              <!-- Custom SVG Sensory Illustration: Soft Brush & Ripple Study -->
+              <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/85 p-6 mb-6">
+                <div class="flex items-center justify-between text-[11px] lowercase tracking-[0.22em] text-[var(--text-muted)] mb-4">
+                  <span>sensory cue preview</span>
+                  <span id="home-cue-pace">slow · unhurried</span>
+                </div>
+
+                <svg class="w-full h-36 sm:h-40" viewBox="0 0 480 150" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="abstract flowing sound and ripple study">
                   <!-- Concentric calm ripples -->
                   <ellipse cx="150" cy="75" rx="42" ry="20" stroke="var(--wave-stroke)" stroke-width="1.2" class="gentle-float" />
                   <ellipse cx="150" cy="75" rx="76" ry="36" stroke="var(--wave-stroke)" stroke-width="1" />
@@ -578,6 +514,31 @@
                   <path d="M86 118 L 136 68" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round" />
                   <path d="M132 64 C 144 50, 162 48, 168 58 C 174 68, 160 84, 142 74 Z" fill="var(--bg-surface)" stroke="var(--text-primary)" stroke-width="1.3" />
                 </svg>
+
+                <div class="mt-3 pt-3 border-t border-[var(--border-subtle)]">
+                  <p id="home-cue-title" class="font-editorial text-xl text-[var(--text-primary)]">
+                    soft natural-bristle brushing
+                  </p>
+                  <p id="home-cue-desc" class="text-sm text-[var(--text-secondary)] mt-1 leading-relaxed">
+                    light, rhythmic sweeps along the forearms, hands, and near the outer ear to encourage quiet focus and somatic ease.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Interactive Cue Pills -->
+              <div class="flex flex-wrap gap-2" role="group" aria-label="select sensory cue to preview">
+                <button type="button" onclick="selectHomeCue('brushing')" data-home-cue="brushing" class="home-cue-btn px-3.5 py-2 rounded-full text-xs lowercase border border-[var(--text-primary)] bg-[var(--bg-accent-dark)] text-[var(--text-inverse)] transition cursor-pointer">
+                  soft brushing
+                </button>
+                <button type="button" onclick="selectHomeCue('scalp')" data-home-cue="scalp" class="home-cue-btn px-3.5 py-2 rounded-full text-xs lowercase border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--text-primary)] transition cursor-pointer">
+                  scalp &amp; hair tracing
+                </button>
+                <button type="button" onclick="selectHomeCue('tapping')" data-home-cue="tapping" class="home-cue-btn px-3.5 py-2 rounded-full text-xs lowercase border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--text-primary)] transition cursor-pointer">
+                  gentle wood &amp; glass tapping
+                </button>
+                <button type="button" onclick="selectHomeCue('ripples')" data-home-cue="ripples" class="home-cue-btn px-3.5 py-2 rounded-full text-xs lowercase border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--text-primary)] transition cursor-pointer">
+                  water ripples &amp; stillness
+                </button>
               </div>
             </div>
           </div>
@@ -947,7 +908,7 @@
 
       <div class="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12">
         <!-- Left Column: Interactive Booking Request Form -->
-        <div class="lg:col-span-6 space-y-8">
+        <div class="lg:col-span-6">
           <div class="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 sm:p-8">
             <span class="text-xs lowercase tracking-[0.22em] text-[var(--text-muted)]">booking request</span>
             <h2 class="font-editorial text-3xl font-normal mt-1 mb-6">reserve with calme.</h2>
@@ -979,66 +940,22 @@
                   </label>
                   <input id="booking-email" type="email" required placeholder="alex@example.com" class="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--text-primary)]" />
                 </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="booking-date" class="block text-xs lowercase tracking-[0.18em] text-[var(--text-muted)] mb-1.5">
-                    preferred date
-                  </label>
-                  <input id="booking-date" type="date" class="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--text-primary)]" />
-                </div>
-                <div>
-                  <label for="booking-time" class="block text-xs lowercase tracking-[0.18em] text-[var(--text-muted)] mb-1.5">
-                    preferred time of day
-                  </label>
-                  <select id="booking-time" class="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--text-primary)]">
-                    <option value="morning (9am – 12pm)">morning (9am – 12pm)</option>
-                    <option value="afternoon (12pm – 4pm)">afternoon (12pm – 4pm)</option>
-                    <option value="evening (4pm – 8pm)">evening (4pm – 8pm)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label for="booking-notes" class="block text-xs lowercase tracking-[0.18em] text-[var(--text-muted)] mb-1.5">
-                  sensory preferences or notes (optional)
-                </label>
-                <textarea id="booking-notes" rows="3" placeholder="favourite triggers, sounds to avoid, or areas of muscle tension..." class="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--text-primary)]"></textarea>
-              </div>
-
-              <div class="pt-2 flex flex-col sm:flex-row gap-3">
-                <button type="submit" class="flex-1 py-3.5 px-6 rounded-full bg-[var(--bg-accent-dark)] text-[var(--text-inverse)] text-sm lowercase tracking-wide hover:opacity-90 transition cursor-pointer">
-                  prepare booking request
-                </button>
-                <a href="https://calme.janeapp.com" target="_blank" rel="noopener noreferrer" class="py-3.5 px-6 rounded-full border border-[var(--text-primary)] text-center text-sm lowercase tracking-wide hover:bg-[var(--bg-surface)] transition">
-                  book directly on jane ↗
-                </a>
-              </div>
-            </form>
-
-            <div id="booking-confirmation" class="hidden mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80 p-4 text-sm text-[var(--text-primary)]">
-              <p class="font-medium mb-1">booking details prepared</p>
-              <p id="booking-summary-detail" class="text-xs text-[var(--text-secondary)] leading-relaxed"></p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 p-5">
-              <h3 class="font-editorial text-lg font-normal mb-1.5">accessible luxury</h3>
-              <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 p-6">
+              <h3 class="font-editorial text-xl font-normal mb-2">accessible luxury</h3>
+              <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                 thoughtful design, calm lighting, and high standards—warm and welcoming rather than intimidating.
               </p>
             </div>
-            <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 p-5">
-              <h3 class="font-editorial text-lg font-normal mb-1.5">sensory intention</h3>
-              <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+            <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 p-6">
+              <h3 class="font-editorial text-xl font-normal mb-2">sensory intention</h3>
+              <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                 every sound, texture, and transition is chosen to lower sensory noise rather than add to it.
               </p>
             </div>
-            <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 p-5">
-              <h3 class="font-editorial text-lg font-normal mb-1.5">steady care</h3>
-              <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+            <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 p-6">
+              <h3 class="font-editorial text-xl font-normal mb-2">steady care</h3>
+              <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                 clear communication, customizable comfort, and unhurried attention you can rely on.
               </p>
             </div>
@@ -1194,25 +1111,8 @@
       }
     };
 
-    // Split hero headline into letter-by-letter wave spans
-    function initHeroHeadlineWave() {
-      const el = document.getElementById('hero-wave-headline');
-      if (!el) return;
-      const text = el.textContent.trim();
-      let idx = 0;
-      const htmlParts = text.split(' ').map((word) => {
-        const letters = Array.from(word).map((ch) => {
-          const span = `<span class="calme-letter" style="--i:${idx++}">${ch}</span>`;
-          return span;
-        }).join('');
-        return `<span class="inline-block whitespace-nowrap">${letters}</span>`;
-      });
-      el.innerHTML = htmlParts.join(' ');
-    }
-
-    // Initialize palette buttons and flowy hero animations on load
+    // Initialize palette buttons on load
     document.addEventListener('DOMContentLoaded', () => {
-      initHeroHeadlineWave();
       document.querySelectorAll('[data-palette-btn]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const paletteKey = btn.getAttribute('data-palette-btn');
@@ -1341,13 +1241,10 @@
       const service = document.getElementById('booking-service').value;
       const name = document.getElementById('booking-name').value.trim();
       const email = document.getElementById('booking-email').value.trim();
-      const date = document.getElementById('booking-date').value;
-      const time = document.getElementById('booking-time').value;
       const confirmation = document.getElementById('booking-confirmation');
       const detail = document.getElementById('booking-summary-detail');
 
-      const whenStr = date ? ` on ${date} (${time})` : ` (${time})`;
-      detail.textContent = `${name} (${email}) selected ${service}${whenStr}. Click "book directly on jane" to complete your live reservation.`;
+      detail.textContent = `${name} (${email}) selected ${service}. Connect your live Wix Bookings / Jane / Acuity link here when publishing.`;
       confirmation.classList.remove('hidden');
     }
   </script>

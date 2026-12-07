@@ -467,7 +467,7 @@
           about
         </button>
         <button type="button" data-nav="booking" onclick="navigateTo('booking')" class="nav-link py-1 border-b border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
-          booking &amp; faq
+          contact
         </button>
       </nav>
 
@@ -505,7 +505,7 @@
       <button type="button" onclick="navigateTo('asmr'); toggleMobileMenu(false);" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition cursor-pointer">asmr experiences</button>
       <button type="button" onclick="navigateTo('massage'); toggleMobileMenu(false);" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition cursor-pointer">massage therapy</button>
       <button type="button" onclick="navigateTo('about'); toggleMobileMenu(false);" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition cursor-pointer">about sam &amp; calme.</button>
-      <button type="button" onclick="navigateTo('booking'); toggleMobileMenu(false);" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition cursor-pointer">booking &amp; faq</button>
+      <button type="button" onclick="navigateTo('contact'); toggleMobileMenu(false);" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition cursor-pointer">contact</button>
     </div>
   </header>
 
@@ -755,12 +755,12 @@
         </div>
       </div>
 
-      <!-- CLOSING SECTION: FIND YOUR CALME. -->
-      <div class="sensory-canvas-dark py-20 sm:py-24 px-4 sm:px-8 text-center border-t border-[var(--border-subtle)]">
+<!-- CLOSING SECTION: FIND YOUR CALME. -->
+      <div class="sensory-canvas-dark py-12 sm:py-16 px-4 sm:px-8 text-center border-t border-[var(--border-subtle)]">
         <!-- Subtle light wave continuity along top edge -->
         <svg
-          class="calme-drift absolute inset-x-0 -top-4 w-full h-32 pointer-events-none select-none opacity-80"
-          viewBox="0 0 1440 160"
+          class="calme-drift absolute inset-x-0 -top-4 w-full h-40 pointer-events-none select-none opacity-80"
+          viewBox="0 0 1440 200"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           preserveAspectRatio="none"
@@ -769,28 +769,24 @@
           <path d="M-40 95 C 240 25, 520 135, 820 75 C 1100 20, 1280 110, 1480 65" stroke="var(--wave-stroke-light)" stroke-width="1.2" />
           <path d="M-40 115 C 240 45, 520 155, 820 95 C 1100 40, 1280 130, 1480 85" stroke="var(--wave-stroke-light)" stroke-width="1.05" />
           <path d="M-40 135 C 240 65, 520 175, 820 115 C 1100 60, 1280 150, 1480 105" stroke="var(--wave-stroke-light)" stroke-width="0.9" />
+          <path d="M-40 155 C 240 85, 520 195, 820 135 C 1100 80, 1280 170, 1480 125" stroke="var(--wave-stroke-light)" stroke-width="0.75" />
+          <path d="M-40 175 C 240 105, 520 215, 820 155 C 1100 100, 1280 190, 1480 145" stroke="var(--wave-stroke-light)" stroke-width="0.6" />
         </svg>
 
-        <div class="relative z-10 max-w-3xl mx-auto">
-          <p class="text-xs lowercase tracking-[0.3em] opacity-70 mb-3">
-            something quieter
-          </p>
-          <h2 class="font-editorial text-4xl sm:text-6xl font-normal">
-            find your calme.
-          </h2>
-          <p class="mt-4 text-sm sm:text-base opacity-80 max-w-xl mx-auto leading-relaxed">
-            reserve an in-person asmr session or massage therapy appointment at our studio.
-          </p>
-          <div class="mt-8">
-            <button
-              type="button"
-              onclick="navigateTo('booking')"
-              class="px-8 py-3.5 rounded-full bg-[var(--bg-primary)] text-[var(--text-primary)] text-sm lowercase tracking-wide hover:opacity-90 transition cursor-pointer"
-            >
-              book your appointment
-            </button>
-          </div>
+      <div class="relative z-10 max-w-3xl mx-auto">
+        <h2 class="font-editorial text-4xl sm:text-6xl font-normal mt-20">
+          find your calme.
+        </h2>
+        <div class="mt-6">
+          <button
+            type="button"
+            onclick="navigateTo('booking')"
+            class="px-8 py-3.5 rounded-full bg-[var(--bg-primary)] text-[var(--text-primary)] text-sm lowercase tracking-wide hover:opacity-90 transition cursor-pointer"
+          >
+            book your session
+          </button>
         </div>
+      </div>
       </div>
     </section>
 
@@ -993,7 +989,7 @@
     </section>
 
     <!-- ===================================================================
-         VIEW 5: BOOKING & FAQ
+         VIEW 5: CONTACT
          =================================================================== -->
     <section id="view-booking" class="page-view hidden">
       <div class="sensory-canvas-waves border-b border-[var(--border-subtle)] py-16 sm:py-24 px-4 sm:px-8">
@@ -1197,7 +1193,7 @@
             <button type="button" onclick="navigateTo('asmr')" class="text-left text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">asmr experiences</button>
             <button type="button" onclick="navigateTo('massage')" class="text-left text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">massage therapy</button>
             <button type="button" onclick="navigateTo('about')" class="text-left text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">about</button>
-            <button type="button" onclick="navigateTo('booking')" class="text-left text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">booking &amp; faq</button>
+            <button type="button" onclick="navigateTo('booking')" class="text-left text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">contact</button>
           </div>
         </div>
 

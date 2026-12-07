@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>careers — calme. | asmr &amp; wellness</title>
+
+  <!-- Google Fonts: Abril Fatface, Cormorant Garamond, Playfair Display, and DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body data-palette="quiet-luxury" class="min-h-screen flex flex-col selection:bg-[var(--bg-surface)] selection:text-[var(--text-primary)]">
+
+  <!-- =====================================================================
+       MINIMALIST STICKY HEADER & NAVIGATION
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Compact Brand Logo -->
+      <a href="index.html" class="text-left group focus:outline-none cursor-pointer" aria-label="calme. home">
+        <div>
+          <span class="font-wordmark text-2xl sm:text-3xl lowercase tracking-tight block leading-none">
+            calme.
+          </span>
+          <span class="font-sans-clean text-[9px] lowercase tracking-[0.28em] text-[var(--text-muted)] block mt-1">
+            asmr &amp; wellness
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm lowercase tracking-wide" aria-label="main navigation">
+        <a href="index.html" class="nav-link py-1 border-b border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
+          home
+        </a>
+        <a href="about.html" class="nav-link py-1 border-b border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
+          about
+        </a>
+        <a href="asmr.html" class="nav-link py-1 border-b border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
+          asmr experiences
+        </a>
+        <a href="massage.html" class="nav-link py-1 border-b border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
+          massage therapy
+        </a>
+        <a href="contact.html" class="nav-link py-1 border-b border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">
+          contact
+        </a>
+      </nav>
+
+      <!-- Primary Header CTA + Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <a
+          href="contact.html"
+          class="px-4 sm:px-5 py-2.5 rounded-full bg-[var(--bg-accent-dark)] text-[var(--text-inverse)] text-xs sm:text-sm lowercase tracking-wide hover:opacity-90 transition cursor-pointer"
+        >
+          book a session
+        </a>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          onclick="toggleMobileMenu()"
+          class="lg:hidden p-2.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-primary)] hover:bg-[var(--bg-surface)] transition cursor-pointer"
+          aria-label="toggle navigation menu"
+          aria-expanded="false"
+        >
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-5 space-y-2">
+      <a href="index.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition cursor-pointer">home</a>
+      <a href="asmr.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition cursor-pointer">asmr experiences</a>
+      <a href="massage.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition cursor-pointer">massage therapy</a>
+      <a href="about.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition cursor-pointer">about sam &amp; calme.</a>
+      <a href="contact.html" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm lowercase hover:bg-[var(--bg-surface)] transition cursor-pointer">contact</a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT: CAREERS
+       ===================================================================== -->
+  <main class="flex-grow">
+    <section>
+      <div class="sensory-canvas-waves border-b border-[var(--border-subtle)] py-16 sm:py-24 px-4 sm:px-8">
+        <div class="max-w-5xl mx-auto">
+          <span class="text-xs lowercase tracking-[0.26em] text-[var(--text-muted)]">join our team</span>
+          <h1 class="font-editorial text-4xl sm:text-6xl font-normal mt-3 leading-[1.08]">
+            careers at calme.
+          </h1>
+          <p class="mt-5 text-base sm:text-lg text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+            we're always looking for thoughtful, caring people to join our quiet little studio.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-8 py-16 sm:py-24 space-y-10">
+
+        <!-- ASMRtist Role -->
+        <div class="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-8 sm:p-10 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+            <div>
+              <span class="text-[11px] lowercase tracking-[0.22em] px-3 py-1 rounded-full bg-[var(--bg-surface)] text-[var(--text-primary)] inline-block mb-3">now welcoming interest</span>
+              <h2 class="font-editorial text-3xl font-normal">asmrtist</h2>
+              <p class="text-xs text-[var(--text-muted)] mt-1 lowercase tracking-wide">sensory studio · in-person · calgary, ab</p>
+            </div>
+          </div>
+
+          <div class="space-y-4 text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
+            <p>
+              at <span class="font-wordmark font-semibold">calme.</span>, our asmrtists are the heart of the experience. we're looking for practitioners who bring genuine warmth, an intuitive sense of pacing, and a deep respect for personal comfort and boundaries.
+            </p>
+            <p>
+              whether you're an experienced asmrtist or someone with a background in wellness, bodywork, or mindful movement who feels drawn to sensory-based relaxation, we'd love to hear from you.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 p-6 space-y-3 text-sm text-[var(--text-secondary)]">
+            <p class="text-xs lowercase tracking-[0.2em] text-[var(--text-muted)] mb-2">what we value</p>
+            <div class="flex items-start gap-3">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--text-primary)] shrink-0"></span>
+              <p>a calm, unhurried presence and genuine care for client wellbeing</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--text-primary)] shrink-0"></span>
+              <p>comfort with consent-based, professional sensory touch</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--text-primary)] shrink-0"></span>
+              <p>enthusiasm for the asmr and sensory wellness space</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--text-primary)] shrink-0"></span>
+              <p>reliability, professionalism, and a collaborative spirit</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- How to Apply -->
+        <div class="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/55 p-8 sm:p-10 space-y-5">
+          <h2 class="font-editorial text-2xl font-normal">interested in joining us?</h2>
+          <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+            we'd love to learn more about you. send your resume along with a brief note about your background and what draws you to sensory wellness to:
+          </p>
+          <a
+            href="mailto:careers@calmewellness.ca"
+            class="inline-flex items-center gap-2 font-editorial italic text-2xl text-[var(--text-primary)] hover:opacity-70 transition"
+          >
+            careers@calmewellness.ca
+            <span aria-hidden="true" class="text-lg">↗</span>
+          </a>
+          <p class="text-xs text-[var(--text-muted)] leading-relaxed">
+            we review every message personally and will be in touch if we see a good fit. there's no rigid deadline—just reach out when you're ready.
+          </p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 py-14 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[var(--border-subtle)]">
+        <div class="md:col-span-5 space-y-3">
+          <div class="font-wordmark text-3xl lowercase tracking-tight">calme.</div>
+          <p class="text-[10px] lowercase tracking-[0.3em] text-[var(--text-muted)]">asmr &amp; wellness · sensory studio</p>
+          <p class="text-sm text-[var(--text-secondary)] max-w-sm leading-relaxed">
+            a moment to reconnect. immersive asmr experiences and massage therapy in a calm studio setting.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2 text-sm lowercase">
+          <p class="text-[11px] lowercase tracking-[0.22em] text-[var(--text-muted)] mb-3">explore pages</p>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="index.html" class="text-left text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">home</a>
+            <a href="asmr.html" class="text-left text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">asmr experiences</a>
+            <a href="massage.html" class="text-left text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">massage therapy</a>
+            <a href="about.html" class="text-left text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">about</a>
+            <a href="contact.html" class="text-left text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">contact</a>
+            <a href="careers.html" class="text-left text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition cursor-pointer">careers</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5">
+          <p class="text-[11px] lowercase tracking-[0.22em] text-[var(--text-muted)]">find your calme.</p>
+          <p class="font-editorial italic text-lg text-[var(--text-primary)]">
+            "experience a different kind of calm."
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-muted)] lowercase">
+        <span>© calme. asmr &amp; wellness — calgary, alberta</span>
+        <span>abril fatface · cormorant garamond · dm sans</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

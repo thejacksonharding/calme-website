@@ -18,33 +18,50 @@
 
   <style>
   /* Smoothly scale the full footer logo lockup in the header when scrolling */
-#site-header .header-footer-lockup {
-  transform-origin: left center;
-  transform: scale(0.32);
-  margin-top: -2.75rem;
-  margin-bottom: -2rem;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), margin 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
+  #site-header .header-logo-btn {
+    width: 145px;
+    transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 
-#site-header.header-expanded .header-footer-lockup {
-  transform: scale(0.42);
-  margin-top: -2rem;
-  margin-bottom: -1.25rem;
-}
+  #site-header.header-expanded .header-logo-btn {
+    width: 185px;
+  }
 
-@media (min-width: 640px) {
   #site-header .header-footer-lockup {
-    transform: scale(0.36);
-    margin-top: -3rem;
-    margin-bottom: -2.25rem;
+    transform-origin: left center;
+    transform: scale(0.32);
+    margin-top: -2.75rem;
+    margin-bottom: -2rem;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), margin 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   #site-header.header-expanded .header-footer-lockup {
-    transform: scale(0.48);
-    margin-top: -2.15rem;
-    margin-bottom: -1.1rem;
+    transform: scale(0.42);
+    margin-top: -2rem;
+    margin-bottom: -1.25rem;
   }
-}
+
+  @media (min-width: 640px) {
+    #site-header .header-logo-btn {
+      width: 165px;
+    }
+
+    #site-header.header-expanded .header-logo-btn {
+      width: 215px;
+    }
+
+    #site-header .header-footer-lockup {
+      transform: scale(0.36);
+      margin-top: -3rem;
+      margin-bottom: -2.25rem;
+    }
+
+    #site-header.header-expanded .header-footer-lockup {
+      transform: scale(0.48);
+      margin-top: -2.15rem;
+      margin-bottom: -1.1rem;
+    }
+  }
     /* =====================================================================
        CSS DESIGN TOKENS (Quiet Luxury: charcoal, warm greige, muted stone, cream)
        ===================================================================== */
@@ -242,7 +259,7 @@
         opacity: 1 !important;
         transform: none !important;
       }
-      * {
+      *, *::before, *::after {
         transition-duration: 0.01ms !important;
       }
     }
@@ -325,8 +342,8 @@
        STICKY HEADER & NAVIGATION (Full footer logo lockup, scales on scroll)
        ===================================================================== -->
   <header id="site-header" class="header-expanded sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/90 backdrop-blur-md overflow-hidden">
-    <div class="header-inner max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between gap-4">
-      <button type="button" onclick="navigateTo('home')" class="text-left group focus:outline-none cursor-pointer shrink-0" aria-label="calme. home">
+    <div class="header-inner max-w-7xl mx-auto px-3 sm:px-8 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
+      <button type="button" onclick="navigateTo('home')" class="header-logo-btn text-left group focus:outline-none cursor-pointer shrink-0 overflow-visible" aria-label="calme. home">
         <div class="header-footer-lockup w-[440px]">
           <!-- Wave -->
           <div class="relative h-48 sm:h-52 w-full origin-bottom scale-[0.88]">
@@ -378,20 +395,21 @@
       </nav>
 
       <!-- Primary Header CTA + Mobile Menu Button -->
-      <div class="flex items-center gap-3 shrink-0">
-        <button
-          type="button"
-          onclick="navigateTo('booking')"
-          class="px-4 sm:px-5 py-2.5 rounded-full bg-[var(--bg-accent-dark)] text-[var(--text-inverse)] text-xs sm:text-sm lowercase tracking-wide hover:opacity-90 transition cursor-pointer"
-        >
-          book a session
-        </button>
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0 relative z-10">
+              <a
+                href="https://calmewellness.janeapp.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[var(--bg-accent-dark)] text-[var(--text-inverse)] text-xs sm:text-sm lowercase tracking-wide whitespace-nowrap hover:opacity-90 transition cursor-pointer"
+              >
+                book a session
+              </a>
 
         <button
           type="button"
           id="mobile-menu-toggle"
           onclick="toggleMobileMenu()"
-          class="lg:hidden p-2.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-primary)] hover:bg-[var(--bg-surface)] transition cursor-pointer"
+          class="lg:hidden p-2 sm:p-2.5 rounded-full border border-[var(--border-subtle)] text-[var(--text-primary)] hover:bg-[var(--bg-surface)] transition cursor-pointer shrink-0"
           aria-label="toggle navigation menu"
           aria-expanded="false"
         >
@@ -444,11 +462,16 @@
 
         <div class="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-8 py-20 sm:py-28 text-center">
           <!-- Editorial Hero Headline with letter-by-letter wave animation -->
-          <h1 id="hero-wave-headline" aria-label="experience a different kind of calm." class="font-editorial text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight leading-[1.1] max-w-4xl mx-auto text-[#ede5d8]">
+          <h1 id="hero-wave-headline"
+              aria-label="experience a different kind of calm."
+              class="font-editorial text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.1] max-w-4xl mx-auto text-[#D8CFC3]">
             experience a different kind of calme.
           </h1>
 
-          <p class="calme-rise mt-6 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto text-[#000000] font-light" style="animation-delay: 0.22s;">
+          <p class="calme-rise mt-6 text-sm sm:text-base md:text-lg
+                    leading-relaxed max-w-2xl mx-auto
+                    text-[#D8CFC3] sm:text-black font-light"
+            style="animation-delay: 0.22s;">
             an immersive ASMR and massage studio designed to help you slow down.
           </p>
 
@@ -464,7 +487,7 @@
             <button
               type="button"
               onclick="navigateTo('massage')"
-              class="w-full sm:w-auto px-7 py-3.5 rounded-full border border-[var(--text-primary)]/30 bg-[var(--bg-card)]/85 text-[var(--text-primary)] text-sm lowercase tracking-wide hover:border-[var(--text-primary)] transition cursor-pointer"
+              class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#D8CFC3] text-[var(--text-primary)] text-sm lowercase tracking-wide hover:opacity-90 transition cursor-pointer"
             >
               explore treatments
             </button>
@@ -557,9 +580,10 @@
                 </p>
 
                 <div class="mt-6 flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onclick="selectServiceAndBook('massage therapy (60 min)')"
+                  <a
+                    href="https://calmewellness.janeapp.com/#/massage-therapy"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--bg-primary)] text-[var(--text-primary)] text-xs sm:text-sm font-medium lowercase tracking-wider hover:opacity-90 transition cursor-pointer"
                   >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
@@ -567,7 +591,7 @@
                       <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
                     </svg>
                     <span>book now</span>
-                  </button>
+                  </a>
 
                   <button
                     type="button"
@@ -598,14 +622,14 @@
                   asmr experiences
                 </h3>
                 <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-inverse)]/90 font-light">
-                  In-person sessions featuring soft brushes, gentle sounds, and intentional movements, creating a unique experience to help quiet the mind.
-                  Immersive in-person experiences featuring soft brushes, gentle sounds, and intentional movements, designed to help you unwind and reconnect with your senses.
+                  In-person sessions featuring soft brushes, gentle sounds, and intentional movements, designed to help quiet the mind and reconnect with your senses.
                 </p>
 
                 <div class="mt-6 flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onclick="selectServiceAndBook('asmr experience (60 min)')"
+                  <a
+                    href="https://calmewellness.janeapp.com/#/asmr"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--bg-primary)] text-[var(--text-primary)] text-xs sm:text-sm font-medium lowercase tracking-wider hover:opacity-90 transition cursor-pointer"
                   >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
@@ -613,7 +637,7 @@
                       <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18" />
                     </svg>
                     <span>book now</span>
-                  </button>
+                  </a>
 
                   <button
                     type="button"
@@ -656,7 +680,7 @@
               at <span class="font-wordmark font-semibold">calme</span>, we believe feeling good starts with having the space to slow down. Through personalized massage therapy and immersive ASMR experiences, we bring together two complementary approaches to relaxation and well-being.
             </p>
             <p class="text-base leading-relaxed text-[var(--text-secondary)]">
-              A welcoming space to unwind, reconnect, and experience a different kind of care.
+              A welcoming space to unwind, reconnect, and experience a new kind of care.
             </p>
             <div class="pt-2">
               <button
@@ -664,7 +688,7 @@
                 onclick="navigateTo('about')"
                 class="px-6 py-3 rounded-full border border-[var(--text-primary)]/35 text-sm lowercase hover:bg-[var(--bg-surface)] transition cursor-pointer"
               >
-                read our story
+                see our studio
               </button>
             </div>
           </div>
@@ -694,13 +718,14 @@
             find your calme.
           </h2>
           <div class="mt-6">
-            <button
-              type="button"
-              onclick="navigateTo('booking')"
-              class="px-8 py-3.5 rounded-full bg-[var(--bg-primary)] text-[var(--text-primary)] text-sm lowercase tracking-wide hover:opacity-90 transition cursor-pointer"
-            >
-              book now
-            </button>
+              <a
+                href="https://calmewellness.janeapp.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-8 py-3.5 rounded-full bg-[var(--bg-primary)] text-[var(--text-primary)] text-sm lowercase tracking-wide hover:opacity-90 transition cursor-pointer"
+              >
+                book now
+              </a>
           </div>
         </div>
       </div>
@@ -1187,39 +1212,28 @@
 
         <div class="space-y-2 text-[var(--text-secondary)]">
           <a
-            href="https://www.google.com/maps/search/?api=1&query=920+9+Ave+SW+Calgary+AB"
+            href="https://www.google.com/maps/search/?api=1&query=927+10+Ave+SW+Calgary+AB"
             target="_blank"
             rel="noopener noreferrer"
             class="block leading-relaxed hover:text-[var(--text-primary)] transition"
           >
-            920 9 ave sw<br />
+            927 10 avenue<br />
             calgary, alberta
           </a>
-          <a href="mailto:hello@calme.ca"
+          <a href="mailto:hello@calmewellness.ca"
             class="block pt-1 hover:text-[var(--text-primary)] transition">
-            hello@calme.ca
+            hello@calmewellness.ca
           </a>
-          <a href="mailto:hello@calme.ca"
+          <a href="mailto:hello@calmewellness.ca"
             class="block pt-1 hover:text-[var(--text-primary)] transition">
             587-306-2634
           </a>
         </div>
 <!-- Social Icons -->
         <div class="flex items-center gap-4 pt-3">
-          <a
-            href="YOUR_FACEBOOK_URL"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Facebook"
-            class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition"
-          >
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.1H7v3.2h2.8V21h3.7Z"/>
-            </svg>
-          </a>
 
           <a
-            href="YOUR_INSTAGRAM_URL"
+            href="https://www.instagram.com/findyourcalme/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"
@@ -1233,7 +1247,7 @@
           </a>
 
           <a
-            href="YOUR_TIKTOK_URL"
+            href="https://www.tiktok.com/@findyourcalme"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="TikTok"
@@ -1244,7 +1258,7 @@
             </svg>
           </a>
 
-          <a
+          <!-- <a
             href="YOUR_YOUTUBE_URL"
             target="_blank"
             rel="noopener noreferrer"
@@ -1254,7 +1268,7 @@
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
             </svg>
-          </a>
+          </a> -->
         </div>
       </div>
 
